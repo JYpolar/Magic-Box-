@@ -1,0 +1,7439 @@
+:root {
+  --app-bg: #292b36;
+  --app-bg-deep: #20222c;
+  --panel-bg: rgba(72, 74, 91, 0.58);
+  --panel-bg-strong: rgba(84, 86, 104, 0.72);
+  --border-soft: rgba(255, 255, 255, 0.12);
+  --border-glow: rgba(205, 181, 255, 0.35);
+  --text-main: #f4f1ff;
+  --text-secondary: #b9b5c8;
+  --text-muted: #8e8a9e;
+  --accent-purple: #cdb6ff;
+  --accent-mint: #9af7d4;
+  --accent-lime: #f0f6a8;
+  --accent-gold: #ffd36a;
+  --danger-bg: rgba(150, 82, 101, 0.72);
+  --danger-text: #ffe8ee;
+  --app-window-bg: var(--app-bg);
+  --app-window-bg-deep: var(--app-bg-deep);
+  --app-window-radius: 24px;
+  color: var(--text-main);
+  background: transparent;
+  font-family:
+    "Microsoft YaHei",
+    "PingFang SC",
+    "Segoe UI",
+    system-ui,
+    sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+  scrollbar-color: rgba(194, 255, 156, 0.46) rgba(255, 255, 255, 0.045);
+  scrollbar-width: thin;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  margin: 12px 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.026);
+}
+
+*::-webkit-scrollbar-thumb {
+  min-height: 44px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background:
+    linear-gradient(180deg, rgba(221, 255, 188, 0.78), rgba(202, 151, 255, 0.62)),
+    rgba(255, 255, 255, 0.16);
+  background-clip: padding-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background:
+    linear-gradient(180deg, rgba(232, 255, 205, 0.96), rgba(216, 188, 255, 0.86)),
+    rgba(255, 255, 255, 0.24);
+  background-clip: padding-box;
+}
+
+*::-webkit-scrollbar-button {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+*::-webkit-scrollbar-button:single-button,
+*::-webkit-scrollbar-button:vertical:start,
+*::-webkit-scrollbar-button:vertical:end,
+*::-webkit-scrollbar-button:horizontal:start,
+*::-webkit-scrollbar-button:horizontal:end {
+  width: 0;
+  height: 0;
+  display: none;
+  background: transparent;
+}
+
+html::-webkit-scrollbar-button,
+body::-webkit-scrollbar-button,
+.has-files::-webkit-scrollbar-button,
+.file-list::-webkit-scrollbar-button,
+.uninstall-grid::-webkit-scrollbar-button,
+.settings-popover::-webkit-scrollbar-button {
+  width: 0;
+  height: 0;
+  display: none;
+  background: transparent;
+}
+
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+html,
+body,
+#root {
+  width: 100vw;
+  height: 100vh;
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+  background: transparent;
+}
+
+#root {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--app-window-radius);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.035)),
+    radial-gradient(circle at 50% 18%, rgba(105, 94, 130, 0.22), transparent 44%),
+    var(--app-window-bg);
+  clip-path: inset(0 round var(--app-window-radius));
+}
+
+html:has(.minimal-shell),
+body:has(.minimal-shell),
+#root:has(.minimal-shell) {
+  width: 100vw;
+  height: 100vh;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+html:has(.minimal-shell),
+body:has(.minimal-shell) {
+  background: transparent;
+}
+
+#root:has(.minimal-shell) {
+  border-radius: 0;
+  background: transparent;
+  clip-path: none;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app-shell {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  isolation: isolate;
+  background: transparent;
+}
+
+.app-shell::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.035)),
+    radial-gradient(circle at 50% 22%, rgba(124, 112, 148, 0.22), transparent 42%),
+    var(--app-window-bg-deep);
+  filter: none;
+  opacity: 1;
+}
+
+.app-shell::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.035), transparent 30%),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.018), transparent 44%, rgba(255, 255, 255, 0.018));
+  opacity: 0.52;
+}
+
+.window-chrome {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  height: 44px;
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 7px;
+  -webkit-app-region: drag;
+}
+
+.window-chrome button {
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 999px;
+  color: rgba(247, 244, 255, 0.72);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.025)),
+    rgba(20, 22, 34, 0.18);
+  backdrop-filter: blur(16px) saturate(120%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-app-region: no-drag;
+  transition:
+    color 150ms ease,
+    background 150ms ease,
+    border-color 150ms ease,
+    transform 150ms ease;
+}
+
+.window-chrome button:hover {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.2);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.17), rgba(255, 255, 255, 0.06)),
+    rgba(255, 255, 255, 0.08);
+  transform: translateY(-1px);
+}
+
+.window-chrome button:last-child:hover {
+  border-color: rgba(255, 129, 148, 0.46);
+  background:
+    linear-gradient(135deg, rgba(255, 52, 78, 0.92), rgba(255, 92, 116, 0.76)),
+    rgba(255, 52, 78, 0.72);
+}
+
+.hidden-input {
+  display: none;
+}
+
+.is-empty {
+  display: grid;
+  place-items: center;
+}
+
+.empty-import-stage {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 52px 36px 32px;
+}
+
+.empty-import-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.08), transparent 28%);
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.empty-import-stage.is-dragging::before {
+  opacity: 1;
+}
+
+.pandora-import-button {
+  position: relative;
+  width: min(calc(100vw - 72px), calc(100vh - 84px), 420px);
+  aspect-ratio: 1 / 1;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  color: #ffffff;
+  background: transparent;
+  backdrop-filter: none;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 18px;
+  overflow: hidden;
+}
+
+.pandora-import-button::before {
+  display: none;
+}
+
+.pandora-import-button:hover,
+.pandora-import-button:focus-visible,
+.empty-import-stage.is-dragging .pandora-import-button {
+  outline: 0;
+  transform: none;
+  border-color: transparent;
+}
+
+.empty-title {
+  position: relative;
+  z-index: 2;
+  color: #ffffff;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+.pandora-box {
+  position: relative;
+  z-index: 2;
+  width: 210px;
+  height: 170px;
+  margin: 0;
+  transform: scale(1);
+  transform-origin: center;
+}
+
+.box-aura {
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  width: 174px;
+  height: 120px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.9) 0 2%, rgba(210, 178, 255, 0.48) 12%, rgba(126, 96, 255, 0.2) 34%, transparent 66%);
+  filter: blur(8px);
+  transform: translateX(-50%);
+  transition: opacity 160ms ease;
+}
+
+.box-lid {
+  position: absolute;
+  left: 50%;
+  top: 33px;
+  width: 148px;
+  height: 42px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 18px 18px 10px 10px;
+  background:
+    linear-gradient(135deg, rgba(255, 247, 191, 0.5), rgba(163, 90, 255, 0.62) 45%, rgba(42, 21, 89, 0.86)),
+    rgba(30, 16, 59, 0.88);
+  transform: translateX(-50%) rotate(-10deg);
+  transform-origin: 72% 100%;
+  transition:
+    top 180ms ease,
+    transform 180ms ease;
+}
+
+.box-mouth {
+  position: absolute;
+  left: 50%;
+  top: 78px;
+  width: 152px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(255, 252, 194, 0.88), rgba(164, 98, 255, 0.5) 42%, rgba(22, 12, 46, 0.8) 76%, transparent 78%);
+  filter: blur(0.2px);
+  transform: translateX(-50%);
+  transition: opacity 160ms ease;
+}
+
+.box-body {
+  position: absolute;
+  left: 50%;
+  top: 88px;
+  width: 152px;
+  height: 66px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 12px 12px 24px 24px;
+  background:
+    linear-gradient(145deg, rgba(50, 222, 245, 0.18), transparent 28%),
+    linear-gradient(120deg, rgba(255, 220, 124, 0.42), rgba(105, 54, 182, 0.7) 44%, rgba(28, 19, 62, 0.94));
+  transform: translateX(-50%);
+}
+
+.box-gem {
+  position: absolute;
+  left: 50%;
+  top: 104px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, #fff9d4, #8fffeb 35%, #895cff 70%);
+  transform: translateX(-50%);
+}
+
+.box-ray {
+  position: absolute;
+  left: 50%;
+  top: 38px;
+  width: 3px;
+  height: 52px;
+  border-radius: 99px;
+  background: linear-gradient(#fff3a3, transparent);
+  transform-origin: bottom center;
+  opacity: 0.72;
+  transition: opacity 160ms ease;
+}
+
+.ray-one {
+  transform: translateX(-50%) rotate(-24deg);
+}
+
+.ray-two {
+  height: 66px;
+  transform: translateX(-50%);
+}
+
+.ray-three {
+  transform: translateX(-50%) rotate(24deg);
+}
+
+.pandora-box.is-closed .box-aura,
+.pandora-box.is-closed .box-mouth,
+.pandora-box.is-closed .box-ray {
+  opacity: 0;
+}
+
+.pandora-box.is-closed .box-lid {
+  top: 56px;
+  transform: translateX(-50%) rotate(0deg);
+}
+
+.pandora-box.is-compact {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 62px;
+  height: 43px;
+  margin: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transform-origin: center;
+}
+
+.minimal-shell.has-panel .pandora-box.is-compact {
+  width: 76px;
+  height: 76px;
+  transform: translate(-50%, calc(-50% - 6px));
+}
+
+.pandora-box.is-compact .box-aura {
+  top: 8px;
+  width: 58px;
+  height: 42px;
+  filter: blur(7px);
+}
+
+.pandora-box.is-compact .box-lid {
+  top: 0;
+  width: 58px;
+  height: 18px;
+  border-radius: 10px 10px 6px 6px;
+  transform: translateX(-50%) rotate(-8deg);
+}
+
+.pandora-box.is-compact.is-closed .box-lid {
+  top: 0;
+  transform: translateX(-50%) rotate(0deg);
+}
+
+.pandora-box.is-compact .box-mouth {
+  top: 11px;
+  width: 62px;
+  height: 13px;
+}
+
+.pandora-box.is-compact .box-body {
+  top: 16px;
+  width: 62px;
+  height: 27px;
+  border-radius: 7px 7px 11px 11px;
+}
+
+.pandora-box.is-compact .box-gem {
+  top: 23px;
+  width: 13px;
+  height: 13px;
+}
+
+.minimal-shell.has-panel .pandora-box.is-compact .box-lid {
+  top: 20px;
+}
+
+.minimal-shell.has-panel .pandora-box.is-compact.is-closed .box-lid {
+  top: 27px;
+}
+
+.minimal-shell.has-panel .pandora-box.is-compact .box-mouth {
+  top: 38px;
+}
+
+.minimal-shell.has-panel .pandora-box.is-compact .box-body {
+  top: 43px;
+}
+
+.minimal-shell.has-panel .pandora-box.is-compact .box-gem {
+  top: 50px;
+}
+
+.pandora-box.is-compact .box-ray {
+  top: 18px;
+  height: 26px;
+  width: 2px;
+}
+
+.pandora-box.is-compact .ray-two {
+  height: 32px;
+}
+
+.minimal-shell {
+  width: 100vw;
+  height: 100vh;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: #f7f4ff;
+  background: transparent;
+  isolation: isolate;
+}
+
+.minimal-shell.has-panel {
+  padding: 8px;
+}
+
+.minimal-drop-target {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.minimal-shell.has-panel .minimal-drop-target {
+  justify-content: flex-start;
+}
+
+.minimal-shell.has-context-menu .minimal-drop-target {
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+
+.minimal-box-button {
+  position: relative;
+  flex: 0 0 62px;
+  width: 62px;
+  height: 43px;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  overflow: visible;
+  color: #ffffff;
+  background: transparent;
+  backdrop-filter: none;
+  outline: 0;
+  transition: filter 160ms ease;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  /* Movement lock: window positioning is handled only by main-process movement functions. */
+  -webkit-app-region: no-drag;
+}
+
+.minimal-shell.has-panel .minimal-box-button {
+  flex-basis: 88px;
+  width: 88px;
+  height: 88px;
+}
+
+.minimal-shell.is-file-dragging .minimal-box-button,
+.minimal-shell.has-context-menu .minimal-box-button {
+  -webkit-app-region: no-drag;
+}
+
+.minimal-box-button:active {
+  cursor: grabbing;
+}
+
+.minimal-box-button:focus,
+.minimal-box-button:focus-visible {
+  outline: 0;
+}
+
+.minimal-box-button:hover,
+.minimal-box-button.is-open,
+.minimal-shell.is-dragging .minimal-box-button {
+  filter: brightness(1.08);
+}
+
+.minimal-action-panel {
+  width: min(238px, calc(100vw - 108px));
+  height: calc(100vh - 16px);
+  max-height: calc(100vh - 16px);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 18px;
+  padding: 8px;
+  display: grid;
+  gap: 7px;
+  overflow: hidden;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.058)),
+    rgba(34, 36, 50, 0.82);
+  backdrop-filter: blur(22px) saturate(132%);
+  -webkit-app-region: no-drag;
+}
+
+.minimal-tool-panel {
+  grid-template-rows: 24px minmax(0, 1fr) 34px;
+}
+
+.minimal-tool-head {
+  min-width: 0;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.minimal-tool-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.minimal-tool-head strong {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.minimal-tool-head svg {
+  color: #d8c2ff;
+}
+
+.minimal-archive-mode-switch {
+  flex: 0 0 92px;
+  height: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 9px;
+  padding: 2px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.minimal-archive-mode-switch button {
+  min-width: 0;
+  border: 0;
+  border-radius: 7px;
+  color: rgba(247, 244, 255, 0.72);
+  background: transparent;
+  font-size: 10px;
+  font-weight: 900;
+}
+
+.minimal-archive-mode-switch button.is-active {
+  color: #181420;
+  background: linear-gradient(135deg, #fff0a5, #9bffed);
+}
+
+.minimal-tool-back {
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  color: rgba(247, 244, 255, 0.76);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.minimal-tool-back:hover {
+  color: #181420;
+  background: linear-gradient(135deg, #fff0a5, #9bffed);
+}
+
+.minimal-tool-body {
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  overflow: hidden;
+}
+
+.minimal-tool-field {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.minimal-tool-field > span {
+  color: rgba(247, 244, 255, 0.62);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.minimal-option-group {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.minimal-option-group.is-three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.minimal-option-group.is-four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.minimal-option-group.is-unit {
+  width: 82px;
+  flex: 0 0 82px;
+}
+
+.minimal-option-group.is-archive-format {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.minimal-option-group button {
+  min-width: 0;
+  height: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 9px;
+  padding: 0 5px;
+  color: rgba(247, 244, 255, 0.82);
+  background: rgba(255, 255, 255, 0.075);
+  font-size: 10px;
+  font-weight: 900;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.minimal-option-group.is-archive-format button {
+  padding: 0 2px;
+  font-size: 9px;
+  text-overflow: clip;
+}
+
+.minimal-option-group button.is-active {
+  color: #181420;
+  border-color: transparent;
+  background: linear-gradient(135deg, #fff0a5, #9bffed);
+}
+
+.minimal-archive-format-field {
+  gap: 3px;
+}
+
+.minimal-size-row {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.minimal-size-row input {
+  min-width: 0;
+  height: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 9px;
+  padding: 0 8px;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 11px;
+  font-weight: 900;
+  outline: none;
+}
+
+.minimal-image-panel {
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 6px;
+}
+
+.minimal-image-card {
+  min-width: 0;
+  min-height: 0;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 6px;
+  display: grid;
+  align-content: start;
+  gap: 5px;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.035)),
+    rgba(255, 255, 255, 0.045);
+}
+
+.minimal-image-card > span {
+  min-width: 0;
+  overflow: hidden;
+  color: rgba(247, 244, 255, 0.68);
+  font-size: 10px;
+  font-weight: 900;
+  line-height: 1.1;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.minimal-image-size-control {
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.minimal-image-number {
+  min-width: 0;
+  height: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 10px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 20px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.minimal-tool-close {
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  color: rgba(247, 244, 255, 0.72);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.minimal-tool-close:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.13);
+}
+
+.minimal-uninstall-confirm-panel {
+  grid-template-rows: 24px minmax(0, 1fr) 34px;
+}
+
+.minimal-uninstall-confirm-body {
+  min-width: 0;
+  min-height: 0;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 8px;
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  align-items: center;
+  gap: 9px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.minimal-uninstall-confirm-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  color: #ffe4ea;
+  background:
+    linear-gradient(135deg, rgba(255, 94, 124, 0.34), rgba(255, 255, 255, 0.08)),
+    rgba(255, 54, 92, 0.2);
+}
+
+.minimal-uninstall-confirm-copy {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.minimal-uninstall-confirm-copy strong {
+  min-width: 0;
+  overflow: hidden;
+  color: #ffffff;
+  font-size: 13px;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.minimal-uninstall-confirm-copy span {
+  display: -webkit-box;
+  overflow: hidden;
+  color: rgba(247, 244, 255, 0.66);
+  font-size: 10px;
+  line-height: 1.35;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.minimal-uninstall-confirm-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.minimal-uninstall-confirm-actions button {
+  min-width: 0;
+  border: 0;
+  border-radius: 12px;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.09);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.minimal-uninstall-confirm-actions button:last-child {
+  color: #ffffff;
+  background: linear-gradient(135deg, #ff4269, #ff6f8a);
+}
+
+.minimal-uninstall-status-panel {
+  grid-template-rows: 24px minmax(0, 1fr) 34px;
+}
+
+.minimal-uninstall-percent {
+  flex: 0 0 auto;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.minimal-uninstall-status-body {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  display: grid;
+}
+
+.minimal-uninstall-status-card,
+.minimal-uninstall-progress,
+.minimal-uninstall-residual-card {
+  min-width: 0;
+  min-height: 0;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 8px;
+  display: grid;
+  gap: 6px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.minimal-uninstall-status-card {
+  grid-template-columns: 34px minmax(0, 1fr);
+  align-items: center;
+  gap: 9px;
+}
+
+.minimal-uninstall-progress-copy,
+.minimal-uninstall-residual-card {
+  min-width: 0;
+}
+
+.minimal-uninstall-progress-copy {
+  display: grid;
+  gap: 3px;
+}
+
+.minimal-uninstall-progress-copy strong,
+.minimal-uninstall-residual-card > strong {
+  min-width: 0;
+  overflow: hidden;
+  color: #ffffff;
+  font-size: 12px;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.minimal-uninstall-progress-copy span,
+.minimal-uninstall-residual-card > span {
+  display: -webkit-box;
+  overflow: hidden;
+  color: rgba(247, 244, 255, 0.66);
+  font-size: 10px;
+  line-height: 1.3;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.minimal-uninstall-progress-track {
+  height: 7px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.minimal-uninstall-progress-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #fff0a5, #ff4269 64%, #9bffed);
+}
+
+.minimal-uninstall-progress p,
+.minimal-uninstall-residual-list p {
+  min-width: 0;
+  margin: 0;
+  border-radius: 9px;
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr);
+  align-items: center;
+  gap: 6px;
+  color: rgba(247, 244, 255, 0.72);
+  background: rgba(255, 255, 255, 0.055);
+  font-size: 10px;
+}
+
+.minimal-uninstall-progress p {
+  padding: 5px 6px;
+}
+
+.minimal-uninstall-residual-list-shell {
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+  display: grid;
+}
+
+.minimal-uninstall-residual-list {
+  min-width: 0;
+  min-height: 0;
+  padding-right: 10px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: grid;
+  gap: 4px;
+  scrollbar-width: none;
+}
+
+.minimal-uninstall-residual-list::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+.minimal-uninstall-residual-list p {
+  padding: 4px 6px;
+}
+
+.minimal-uninstall-progress p span,
+.minimal-uninstall-residual-list p span {
+  min-width: 0;
+  overflow: hidden;
+  color: #d8c2ff;
+  font-weight: 900;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.minimal-uninstall-progress p strong,
+.minimal-uninstall-residual-list p strong {
+  min-width: 0;
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.86);
+  font-family: Consolas, "Microsoft YaHei", monospace;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.minimal-uninstall-residual-card.is-empty {
+  align-content: center;
+}
+
+.minimal-uninstall-residual-card.has-residuals {
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 5px;
+}
+
+.minimal-uninstall-residual-card.has-residuals > strong {
+  line-height: 1.1;
+}
+
+.minimal-uninstall-residual-card.has-residuals .minimal-uninstall-residual-list {
+  align-content: start;
+}
+
+.minimal-residual-scrollbar {
+  position: absolute;
+  top: 0;
+  right: 1px;
+  width: 5px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015));
+}
+
+.minimal-residual-scrollbar-thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 5px;
+  min-height: 18px;
+  border: 0;
+  border-radius: 999px;
+  padding: 0;
+  background:
+    linear-gradient(180deg, rgba(255, 240, 165, 0.95), rgba(155, 255, 237, 0.92)),
+    #9bffed;
+  cursor: ns-resize;
+}
+
+.minimal-image-number input {
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  padding: 0 8px;
+  color: #ffffff;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 900;
+  outline: none;
+}
+
+.minimal-image-number input::-webkit-outer-spin-button,
+.minimal-image-number input::-webkit-inner-spin-button {
+  margin: 0;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.minimal-image-number input[type="number"] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.minimal-image-number-actions {
+  min-width: 0;
+  display: grid;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(216, 194, 255, 0.09);
+}
+
+.minimal-image-number-actions button {
+  min-width: 0;
+  border: 0;
+  display: grid;
+  place-items: center;
+  color: rgba(247, 244, 255, 0.76);
+  background: transparent;
+  padding: 0;
+}
+
+.minimal-image-number-actions button:first-child {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.minimal-image-number-actions button:hover {
+  color: #181420;
+  background: linear-gradient(135deg, #fff0a5, #9bffed);
+}
+
+.minimal-option-group.is-image-unit {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.minimal-option-group.is-image-unit button {
+  height: 25px;
+  font-size: 11px;
+}
+
+.minimal-option-group.is-image-output {
+  grid-template-columns: 1fr;
+  gap: 6px;
+}
+
+.minimal-option-group.is-image-output button {
+  height: 25px;
+  font-size: 12px;
+}
+
+.minimal-convert-panel {
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+}
+
+.minimal-option-group.is-convert-kind,
+.minimal-option-group.is-convert-output {
+  min-height: 0;
+  grid-template-columns: 1fr;
+  gap: 6px;
+}
+
+.minimal-option-group.is-convert-kind,
+.minimal-option-group.is-convert-output {
+  overflow: auto;
+  padding-right: 8px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.minimal-scroll-wrap {
+  --minimal-scroll-visible: 0;
+  --minimal-scroll-thumb-height: 0px;
+  --minimal-scroll-thumb-top: 0px;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+}
+
+.minimal-scrollbar {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 4px;
+  border-radius: 999px;
+  opacity: var(--minimal-scroll-visible);
+  pointer-events: none;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.minimal-scrollbar span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--minimal-scroll-thumb-height);
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(225, 255, 192, 0.92), rgba(155, 255, 237, 0.72));
+  transform: translateY(var(--minimal-scroll-thumb-top));
+}
+
+.minimal-option-group.is-convert-kind::-webkit-scrollbar,
+.minimal-option-group.is-convert-output::-webkit-scrollbar {
+  width: 0 !important;
+  height: 0 !important;
+  display: none !important;
+  background: transparent !important;
+}
+
+.minimal-option-group.is-convert-kind::-webkit-scrollbar-button,
+.minimal-option-group.is-convert-kind::-webkit-scrollbar-button:single-button,
+.minimal-option-group.is-convert-kind::-webkit-scrollbar-button:double-button,
+.minimal-option-group.is-convert-kind::-webkit-scrollbar-button:vertical:start,
+.minimal-option-group.is-convert-kind::-webkit-scrollbar-button:vertical:end,
+.minimal-option-group.is-convert-kind::-webkit-scrollbar-button:vertical:decrement,
+.minimal-option-group.is-convert-kind::-webkit-scrollbar-button:vertical:increment,
+.minimal-option-group.is-convert-kind::-webkit-scrollbar-button:horizontal:start,
+.minimal-option-group.is-convert-kind::-webkit-scrollbar-button:horizontal:end,
+.minimal-option-group.is-convert-kind::-webkit-scrollbar-button:horizontal:decrement,
+.minimal-option-group.is-convert-kind::-webkit-scrollbar-button:horizontal:increment,
+.minimal-option-group.is-convert-output::-webkit-scrollbar-button,
+.minimal-option-group.is-convert-output::-webkit-scrollbar-button:single-button,
+.minimal-option-group.is-convert-output::-webkit-scrollbar-button:double-button,
+.minimal-option-group.is-convert-output::-webkit-scrollbar-button:vertical:start,
+.minimal-option-group.is-convert-output::-webkit-scrollbar-button:vertical:end,
+.minimal-option-group.is-convert-output::-webkit-scrollbar-button:vertical:decrement,
+.minimal-option-group.is-convert-output::-webkit-scrollbar-button:vertical:increment,
+.minimal-option-group.is-convert-output::-webkit-scrollbar-button:horizontal:start,
+.minimal-option-group.is-convert-output::-webkit-scrollbar-button:horizontal:end,
+.minimal-option-group.is-convert-output::-webkit-scrollbar-button:horizontal:decrement,
+.minimal-option-group.is-convert-output::-webkit-scrollbar-button:horizontal:increment {
+  width: 0 !important;
+  min-width: 0 !important;
+  max-width: 0 !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  max-height: 0 !important;
+  display: none !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  background: transparent !important;
+  background-image: none !important;
+}
+
+.minimal-option-group.is-convert-kind::-webkit-scrollbar-track,
+.minimal-option-group.is-convert-output::-webkit-scrollbar-track {
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.minimal-option-group.is-convert-kind::-webkit-scrollbar-track-piece:start,
+.minimal-option-group.is-convert-kind::-webkit-scrollbar-track-piece:end,
+.minimal-option-group.is-convert-output::-webkit-scrollbar-track-piece:start,
+.minimal-option-group.is-convert-output::-webkit-scrollbar-track-piece:end {
+  margin: 0;
+}
+
+.minimal-option-group.is-convert-kind::-webkit-scrollbar-thumb,
+.minimal-option-group.is-convert-output::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(216, 194, 255, 0.55);
+}
+
+.minimal-option-group.is-convert-kind button,
+.minimal-option-group.is-convert-output button {
+  height: 25px;
+  font-size: 11px;
+}
+
+.minimal-password-field {
+  min-width: 0;
+  height: 31px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 0 8px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.075);
+}
+
+.minimal-password-field span {
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: rgba(247, 244, 255, 0.66);
+  font-size: 10px;
+  font-weight: 900;
+}
+
+.minimal-password-field svg {
+  color: #d8c2ff;
+}
+
+.minimal-password-field input {
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  color: #ffffff;
+  background: transparent;
+  font-size: 11px;
+  font-weight: 800;
+  outline: none;
+}
+
+.minimal-password-field input::placeholder {
+  color: rgba(247, 244, 255, 0.42);
+}
+
+.minimal-password-field.is-disabled {
+  opacity: 0.58;
+}
+
+.minimal-archive-empty {
+  min-width: 0;
+  min-height: 78px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: rgba(247, 244, 255, 0.72);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.035)),
+    rgba(255, 255, 255, 0.045);
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.minimal-convert-empty {
+  align-content: center;
+  justify-items: center;
+  gap: 5px;
+  text-align: center;
+}
+
+.minimal-convert-empty span {
+  min-width: 0;
+  color: rgba(247, 244, 255, 0.74);
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1.25;
+}
+
+.minimal-convert-empty small {
+  min-width: 0;
+  color: rgba(247, 244, 255, 0.52);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.minimal-archive-files {
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  display: grid;
+  grid-template-rows: 20px minmax(0, 1fr);
+  gap: 5px;
+}
+
+.minimal-archive-files-head {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: rgba(247, 244, 255, 0.56);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.minimal-archive-files-head strong {
+  min-width: 0;
+  overflow: hidden;
+  color: #ffffff;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.minimal-archive-file-list {
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  align-content: start;
+  gap: 5px;
+  overflow: auto;
+  padding-right: 3px;
+}
+
+.minimal-archive-file-list::-webkit-scrollbar {
+  width: 5px;
+}
+
+.minimal-archive-file-list::-webkit-scrollbar-track {
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.minimal-archive-file-list::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(225, 255, 192, 0.9), rgba(186, 136, 255, 0.78));
+}
+
+.minimal-archive-file-item {
+  min-width: 0;
+  min-height: 27px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: rgba(247, 244, 255, 0.82);
+  background: rgba(255, 255, 255, 0.07);
+  font-size: 11px;
+  font-weight: 850;
+}
+
+.minimal-archive-file-item svg {
+  flex: 0 0 auto;
+  color: #d8c2ff;
+}
+
+.minimal-archive-file-item span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.minimal-tool-note,
+.minimal-uninstall-card {
+  min-width: 0;
+  min-height: 58px;
+  margin: 0;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 8px;
+  display: grid;
+  align-content: center;
+  gap: 4px;
+  color: rgba(247, 244, 255, 0.66);
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.minimal-uninstall-card strong {
+  min-width: 0;
+  overflow: hidden;
+  color: #ffffff;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.minimal-uninstall-card span {
+  color: rgba(247, 244, 255, 0.66);
+}
+
+.minimal-uninstall-card.is-blocked strong {
+  color: #ffd0d8;
+}
+
+.minimal-tool-run {
+  min-width: 0;
+  height: 34px;
+  border: 0;
+  border-radius: 12px;
+  padding: 0 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #181420;
+  background: linear-gradient(135deg, #fff0a5, #9bffed);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.minimal-tool-run:disabled {
+  cursor: not-allowed;
+  opacity: 0.56;
+}
+
+.minimal-tool-run.is-complete {
+  color: #ffffff;
+  background: linear-gradient(135deg, rgba(95, 229, 159, 0.94), rgba(100, 190, 255, 0.9));
+}
+
+.minimal-context-menu {
+  width: min(172px, calc(100vw - 108px));
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  padding: 7px;
+  display: grid;
+  gap: 6px;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.064)),
+    rgba(34, 36, 50, 0.86);
+  backdrop-filter: blur(22px) saturate(136%);
+  -webkit-app-region: no-drag;
+}
+
+.minimal-context-item {
+  min-width: 0;
+  height: 38px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 11px;
+  padding: 0 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  color: rgba(247, 244, 255, 0.9);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.045)),
+    rgba(255, 255, 255, 0.06);
+  font-size: 12px;
+  font-weight: 900;
+  text-align: left;
+  -webkit-app-region: no-drag;
+}
+
+.minimal-context-item span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.minimal-context-item svg {
+  flex: 0 0 auto;
+  color: #d8c2ff;
+}
+
+.minimal-context-item:hover {
+  color: #181420;
+  border-color: transparent;
+  background:
+    linear-gradient(135deg, rgba(255, 240, 165, 0.96), rgba(155, 255, 237, 0.94)),
+    rgba(255, 255, 255, 0.92);
+}
+
+.minimal-context-item:hover svg {
+  color: #181420;
+}
+
+.minimal-context-item.is-danger:hover {
+  color: #ffffff;
+  background:
+    linear-gradient(135deg, rgba(255, 91, 126, 0.96), rgba(255, 185, 147, 0.9)),
+    rgba(255, 91, 126, 0.78);
+}
+
+.minimal-context-item.is-danger:hover svg {
+  color: #ffffff;
+}
+
+.minimal-panel-meta {
+  min-width: 0;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: rgba(247, 244, 255, 0.68);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.minimal-panel-meta strong,
+.minimal-panel-meta span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.minimal-panel-meta strong {
+  color: #ffffff;
+}
+
+.minimal-clear-import-button {
+  flex: 0 0 auto;
+  min-width: 0;
+  height: 22px;
+  border: 0;
+  border-radius: 8px;
+  padding: 0 8px;
+  color: #ffe3e7;
+  background: rgba(255, 88, 112, 0.18);
+  font-size: 11px;
+  font-weight: 900;
+  -webkit-app-region: no-drag;
+}
+
+.minimal-clear-import-button:hover:enabled {
+  color: #ffffff;
+  background:
+    linear-gradient(135deg, rgba(255, 35, 62, 0.95), rgba(255, 77, 101, 0.88)),
+    rgba(255, 35, 62, 0.9);
+}
+
+.minimal-clear-import-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+}
+
+.minimal-action-grid {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.minimal-action-button,
+.minimal-settings-button {
+  min-width: 0;
+  height: 36px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 0 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  color: rgba(247, 244, 255, 0.88);
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 12px;
+  font-weight: 900;
+  -webkit-app-region: no-drag;
+}
+
+.minimal-action-button span,
+.minimal-settings-button span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.minimal-action-button svg,
+.minimal-settings-button svg {
+  flex: 0 0 auto;
+  color: #d8c2ff;
+}
+
+.minimal-action-button:hover:enabled {
+  color: #ffffff;
+  border-color: rgba(224, 255, 210, 0.22);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.17), rgba(255, 255, 255, 0.06)),
+    rgba(255, 255, 255, 0.1);
+}
+
+.minimal-action-button:disabled {
+  cursor: wait;
+  opacity: 0.56;
+}
+
+.minimal-settings-button {
+  height: 34px;
+  color: #181420;
+  border-color: transparent;
+  background: linear-gradient(135deg, #fff0a5, #9bffed);
+}
+
+.minimal-settings-button svg {
+  color: #181420;
+}
+
+.minimal-task-progress {
+  min-width: 0;
+}
+
+.minimal-task-progress .task-progress {
+  margin-top: 0;
+  border-radius: 12px;
+  padding: 7px;
+}
+
+.minimal-task-progress .task-progress p {
+  display: none;
+}
+
+.has-files {
+  width: min(580px, calc(100vw - 32px), calc(100vh - 116px));
+  margin: 0 auto;
+  min-height: 100vh;
+  max-height: 100vh;
+  padding: 40px 0 8px;
+  display: grid;
+  grid-template-rows: auto auto auto;
+  align-content: start;
+  gap: 10px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -ms-overflow-style: none;
+  scrollbar-gutter: auto;
+  scrollbar-width: none;
+}
+
+.has-files::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+.has-files::-webkit-scrollbar-track,
+.has-files::-webkit-scrollbar-thumb,
+.has-files::-webkit-scrollbar-button {
+  display: none;
+}
+
+.custom-scrollbar {
+  position: fixed;
+  top: 50%;
+  right: 2px;
+  z-index: 80;
+  width: 12px;
+  transform: translateY(-50%);
+  pointer-events: auto;
+}
+
+.custom-scrollbar::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 4px;
+  bottom: 0;
+  width: 2px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.custom-scrollbar-thumb {
+  position: absolute;
+  top: 0;
+  right: 2px;
+  width: 6px;
+  border: 0;
+  border-radius: 999px;
+  padding: 0;
+  background:
+    linear-gradient(180deg, rgba(221, 255, 188, 0.78), rgba(200, 150, 255, 0.56)),
+    rgba(255, 255, 255, 0.18);
+  cursor: ns-resize;
+  transition:
+    opacity 160ms ease,
+    background 160ms ease;
+}
+
+.custom-scrollbar-thumb:hover,
+.custom-scrollbar-thumb:active {
+  background:
+    linear-gradient(180deg, rgba(235, 255, 210, 0.98), rgba(220, 186, 255, 0.86)),
+    rgba(255, 255, 255, 0.22);
+}
+
+.quick-panel,
+.settings-popover,
+.corner-settings-button,
+.app-settings-trigger,
+.app-settings-card,
+.app-settings-section,
+.app-settings-toggle,
+.app-about-hero,
+.app-update-result,
+.export-panel,
+.file-row,
+.setting-field,
+.setting-check,
+.setting-note,
+.residual-panel {
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.17), rgba(255, 255, 255, 0.055)),
+    rgba(37, 39, 53, 0.54);
+  backdrop-filter: blur(22px) saturate(122%);
+}
+
+.import-zone {
+  position: relative;
+  width: 100%;
+  min-height: 0;
+  aspect-ratio: 1 / 1;
+  border: 0;
+  border-radius: 26px;
+  background: transparent;
+  backdrop-filter: none;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  overflow: hidden;
+  transition:
+    transform 180ms ease;
+}
+
+.top-line {
+  min-height: 64px;
+  padding: 20px 22px 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.top-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.primary-icon-button,
+.secondary-icon-button,
+.quick-button,
+.corner-settings-button,
+.app-settings-trigger,
+.export-button,
+.ghost-icon-button,
+.settings-close,
+.settings-mini-button,
+.settings-switch,
+.settings-run {
+  border: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.secondary-icon-button,
+.settings-close {
+  min-height: 38px;
+  border-radius: 12px;
+  color: rgba(247, 244, 255, 0.86);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.secondary-icon-button {
+  padding: 0 13px;
+  gap: 8px;
+  font-weight: 700;
+}
+
+.secondary-icon-button:hover:enabled {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.clear-import-button {
+  min-height: 34px;
+  height: 34px;
+  padding: 0 12px;
+  gap: 6px;
+  border-radius: 13px;
+  color: #ffe3e7;
+  background: rgba(255, 88, 112, 0.18);
+  white-space: nowrap;
+}
+
+.clear-import-button svg {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  color: #ffd3da;
+}
+
+.clear-import-button span {
+  display: inline;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.clear-import-button:hover:enabled {
+  color: #ffffff;
+  background:
+    linear-gradient(135deg, rgba(255, 35, 62, 0.95), rgba(255, 77, 101, 0.88)),
+    rgba(255, 35, 62, 0.9);
+}
+
+.corner-settings-button,
+.app-settings-trigger {
+  width: 46px;
+  min-width: 46px;
+  height: 46px;
+  border-radius: 16px;
+  padding: 0;
+  color: rgba(247, 244, 255, 0.88);
+  transition:
+    transform 160ms ease,
+    background 160ms ease,
+    border-color 160ms ease;
+}
+
+.corner-settings-button svg,
+.app-settings-trigger svg {
+  flex: 0 0 auto;
+  color: #d8c2ff;
+}
+
+.corner-settings-button:hover,
+.app-settings-trigger:hover {
+  transform: translateY(-1px);
+  border-color: rgba(216, 188, 255, 0.28);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.21), rgba(255, 255, 255, 0.075)),
+    rgba(37, 39, 53, 0.62);
+}
+
+.app-settings-trigger-copy {
+  display: none;
+}
+
+.app-settings-trigger-title {
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.app-settings-trigger-path {
+  min-width: 0;
+  overflow: hidden;
+  color: rgba(247, 244, 255, 0.68);
+  font-size: 12px;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.workspace-settings-trigger,
+.empty-settings-trigger {
+  position: fixed;
+  top: 12px;
+  left: 14px;
+  z-index: 70;
+  -webkit-app-region: no-drag;
+}
+
+.app-settings-backdrop {
+  z-index: 92;
+}
+
+.app-settings-card {
+  width: min(520px, calc(100vw - 48px));
+  min-height: min(500px, calc(100vh - 48px));
+  max-height: calc(100vh - 48px);
+  border-radius: 24px;
+  padding: 16px;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 12px;
+  overflow: hidden;
+}
+
+.app-settings-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.app-settings-head div {
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 900;
+}
+
+.app-settings-head svg {
+  color: #d8c2ff;
+}
+
+.app-settings-body {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 116px minmax(0, 1fr);
+  gap: 14px;
+}
+
+.app-settings-menu {
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+
+.app-settings-menu-button {
+  min-width: 0;
+  min-height: 44px;
+  border: 0;
+  border-radius: 8px;
+  padding: 0 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  color: rgba(247, 244, 255, 0.72);
+  font-size: 13px;
+  font-weight: 900;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.app-settings-menu-button:hover,
+.app-settings-menu-button.is-active {
+  color: #ffffff;
+  background:
+    linear-gradient(135deg, rgba(255, 240, 165, 0.2), rgba(155, 255, 237, 0.18)),
+    rgba(255, 255, 255, 0.12);
+}
+
+.app-settings-content {
+  min-width: 0;
+  min-height: 0;
+  max-height: none;
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.app-settings-section,
+.app-settings-toggle {
+  min-width: 0;
+  border-radius: 8px;
+  padding: 13px 12px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+}
+
+.app-settings-section-copy,
+.app-settings-toggle div {
+  min-width: 0;
+  display: grid;
+  gap: 5px;
+}
+
+.app-settings-section-copy span,
+.app-settings-toggle span {
+  color: rgba(247, 244, 255, 0.62);
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.app-settings-section-copy strong,
+.app-settings-toggle strong {
+  min-width: 0;
+  overflow: hidden;
+  color: #ffffff;
+  font-size: 14px;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app-settings-section-copy small {
+  min-width: 0;
+  overflow: hidden;
+  color: rgba(247, 244, 255, 0.54);
+  font-size: 12px;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.settings-mini-button {
+  min-height: 38px;
+  padding: 0 12px;
+  gap: 7px;
+  border-radius: 8px;
+  color: #181420;
+  font-weight: 900;
+  background: linear-gradient(135deg, #fff0a5, #9bffed);
+}
+
+.settings-mini-button.muted {
+  color: rgba(247, 244, 255, 0.82);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.settings-mini-button:hover:enabled {
+  filter: brightness(1.04);
+}
+
+.settings-mini-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.58;
+}
+
+.settings-switch {
+  width: 52px;
+  height: 30px;
+  border-radius: 999px;
+  padding: 3px;
+  justify-content: flex-start;
+  background: rgba(255, 255, 255, 0.12);
+  transition:
+    background 160ms ease,
+    border-color 160ms ease;
+}
+
+.settings-switch span {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: rgba(247, 244, 255, 0.78);
+  transition: transform 180ms ease;
+}
+
+.settings-switch.is-on {
+  background:
+    linear-gradient(135deg, rgba(225, 255, 192, 0.88), rgba(126, 242, 224, 0.82)),
+    rgba(126, 242, 224, 0.36);
+}
+
+.settings-switch.is-on span {
+  transform: translateX(22px);
+  background: #172116;
+}
+
+.theme-settings-section {
+  align-items: stretch;
+}
+
+.theme-preset-list {
+  min-width: 0;
+  display: inline-grid;
+  grid-template-columns: repeat(2, minmax(86px, 1fr));
+  gap: 8px;
+  align-self: center;
+}
+
+.theme-preset-button {
+  min-width: 0;
+  min-height: 38px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 0 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  color: rgba(247, 244, 255, 0.76);
+  background: rgba(255, 255, 255, 0.07);
+  font-size: 12px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.theme-preset-button.is-active {
+  color: #181420;
+  border-color: rgba(155, 255, 237, 0.64);
+  background: linear-gradient(135deg, #fff0a5, #9bffed);
+}
+
+.theme-preset-swatch {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  border: 2px solid rgba(255, 255, 255, 0.58);
+}
+
+.theme-preset-swatch.is-dark {
+  background: linear-gradient(135deg, #202433, #8b6dff 62%, #9bffed);
+}
+
+.theme-preset-swatch.is-light {
+  background: linear-gradient(135deg, #ffffff, #e9f2fb 52%, #a6fff1);
+}
+
+.app-about-hero {
+  min-width: 0;
+  border-radius: 8px;
+  padding: 14px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 13px;
+}
+
+.app-about-hero .settings-mini-button {
+  grid-column: 1 / -1;
+  width: 100%;
+}
+
+.app-about-icon {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  color: #1b1720;
+  background: linear-gradient(135deg, #fff0a5, #9bffed);
+}
+
+.app-about-icon svg:last-child {
+  position: absolute;
+  right: -5px;
+  bottom: -4px;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  padding: 4px;
+  color: #e9fff9;
+  background: rgba(27, 23, 32, 0.92);
+}
+
+.app-about-title {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.app-about-title span,
+.app-update-result small {
+  color: rgba(247, 244, 255, 0.58);
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.app-about-title strong {
+  min-width: 0;
+  overflow: hidden;
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1.18;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app-about-title small,
+.app-update-result span {
+  min-width: 0;
+  color: rgba(247, 244, 255, 0.78);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.app-update-result {
+  min-width: 0;
+  border-radius: 8px;
+  padding: 11px 12px;
+  display: grid;
+  gap: 3px;
+}
+
+.app-update-result.latest span,
+.app-update-result.not-available span,
+.app-update-result.downloaded span {
+  color: #dcffd4;
+}
+
+.app-update-result.available span,
+.app-update-result.downloading span {
+  color: #fff0a5;
+}
+
+.app-update-result.error span {
+  color: #ffb3c1;
+}
+
+.app-update-result.unavailable span,
+.app-update-result.unsupported span {
+  color: rgba(247, 244, 255, 0.68);
+}
+
+.app-feedback-section {
+  align-items: center;
+}
+
+.app-feedback-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.secondary-icon-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.46;
+}
+
+.clear-confirm-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(5, 6, 12, 0.48);
+  backdrop-filter: blur(12px) saturate(120%);
+}
+
+.uninstall-confirm-backdrop {
+  z-index: 10000;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.clear-confirm-card {
+  width: min(360px, calc(100vw - 48px));
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 24px;
+  padding: 22px;
+  display: grid;
+  gap: 15px;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.05)),
+    rgba(27, 25, 43, 0.82);
+}
+
+.uninstall-confirm-card {
+  width: min(430px, calc(100vw - 52px));
+  max-height: calc(100vh - 72px);
+  border-radius: 8px;
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+  background:
+    linear-gradient(155deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.05)),
+    rgba(34, 31, 45, 0.95);
+}
+
+.uninstall-confirm-titlebar {
+  min-height: 48px;
+  padding: 0 14px 0 22px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 15px;
+  font-weight: 800;
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.uninstall-confirm-titlebar button {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  color: rgba(255, 255, 255, 0.78);
+  background: transparent;
+}
+
+.uninstall-confirm-titlebar button:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.uninstall-confirm-body {
+  min-width: 0;
+  padding: 26px 28px 20px;
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  align-items: start;
+  gap: 18px;
+}
+
+.uninstall-confirm-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 8px;
+  color: #ffe6ea;
+  background:
+    linear-gradient(135deg, rgba(255, 94, 124, 0.34), rgba(255, 255, 255, 0.08)),
+    rgba(255, 54, 92, 0.2);
+}
+
+.uninstall-confirm-card .uninstall-confirm-copy {
+  gap: 9px;
+}
+
+.uninstall-confirm-card .uninstall-confirm-copy strong {
+  overflow-wrap: anywhere;
+  color: #ffffff;
+  font-size: 22px;
+  line-height: 1.22;
+  letter-spacing: 0;
+}
+
+.uninstall-confirm-card .uninstall-confirm-copy span {
+  color: rgba(247, 244, 255, 0.66);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.uninstall-residual-preview {
+  max-height: min(230px, calc(100vh - 350px));
+  margin: 0 28px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.uninstall-residual-preview p,
+.uninstall-residual-preview em {
+  min-width: 0;
+  min-height: 30px;
+  margin: 0;
+  padding: 7px 10px;
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: rgba(247, 244, 255, 0.72);
+  font-size: 12px;
+  font-style: normal;
+}
+
+.uninstall-residual-preview p:last-child,
+.uninstall-residual-preview em:last-child {
+  border-bottom: 0;
+}
+
+.uninstall-residual-preview span {
+  min-width: 0;
+  overflow: hidden;
+  color: #d8c2ff;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.uninstall-residual-preview strong {
+  min-width: 0;
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.88);
+  font-family: Consolas, "Microsoft YaHei", monospace;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.uninstall-residual-preview em {
+  grid-template-columns: 1fr;
+  color: rgba(247, 244, 255, 0.6);
+}
+
+.uninstall-cleanup-progress {
+  margin: 0 28px 2px;
+  display: grid;
+  gap: 11px;
+}
+
+.uninstall-cleanup-progress-head {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  color: rgba(247, 244, 255, 0.72);
+  font-size: 13px;
+}
+
+.uninstall-cleanup-progress-head span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.uninstall-cleanup-progress-head strong {
+  flex: 0 0 auto;
+  color: #ffffff;
+  font-size: 15px;
+}
+
+.uninstall-cleanup-progress-track {
+  height: 10px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.uninstall-cleanup-progress-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background:
+    linear-gradient(90deg, #fff1a8, #ff4269 64%, #86fff4),
+    #ff4269;
+  transition: width 180ms ease;
+}
+
+.uninstall-cleanup-progress p {
+  min-width: 0;
+  min-height: 38px;
+  margin: 0;
+  padding: 9px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(247, 244, 255, 0.72);
+  font-size: 12px;
+}
+
+.uninstall-cleanup-progress p span {
+  color: #d8c2ff;
+  font-weight: 800;
+}
+
+.uninstall-cleanup-progress p strong {
+  min-width: 0;
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.88);
+  font-family: Consolas, "Microsoft YaHei", monospace;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.uninstall-confirm-actions {
+  padding: 18px 28px 26px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.uninstall-confirm-actions .clear-confirm-secondary,
+.uninstall-confirm-actions .clear-confirm-primary {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+#root:has(.minimal-shell) .uninstall-confirm-backdrop {
+  padding: 8px;
+  align-items: stretch;
+  justify-content: stretch;
+  background: rgba(5, 6, 12, 0.34);
+  backdrop-filter: blur(8px) saturate(116%);
+}
+
+#root:has(.minimal-shell) .uninstall-confirm-card {
+  width: 100%;
+  max-height: 100%;
+  border-radius: 16px;
+  display: grid;
+  grid-template-rows: 36px minmax(0, 1fr) auto;
+}
+
+#root:has(.minimal-shell) .uninstall-confirm-titlebar {
+  min-height: 36px;
+  padding: 0 10px 0 14px;
+  font-size: 13px;
+}
+
+#root:has(.minimal-shell) .uninstall-confirm-titlebar button {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+}
+
+#root:has(.minimal-shell) .uninstall-confirm-body {
+  min-height: 0;
+  padding: 10px 14px;
+  grid-template-columns: 34px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+}
+
+#root:has(.minimal-shell) .uninstall-confirm-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+}
+
+#root:has(.minimal-shell) .uninstall-confirm-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+#root:has(.minimal-shell) .uninstall-confirm-card .uninstall-confirm-copy {
+  min-width: 0;
+  gap: 4px;
+}
+
+#root:has(.minimal-shell) .uninstall-confirm-card .uninstall-confirm-copy strong {
+  overflow: hidden;
+  font-size: 15px;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#root:has(.minimal-shell) .uninstall-confirm-card .uninstall-confirm-copy span {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 10px;
+  line-height: 1.35;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+#root:has(.minimal-shell) .uninstall-confirm-actions {
+  padding: 0 14px 12px;
+  gap: 8px;
+}
+
+#root:has(.minimal-shell) .uninstall-confirm-actions .clear-confirm-secondary,
+#root:has(.minimal-shell) .uninstall-confirm-actions .clear-confirm-primary {
+  min-height: 32px;
+  border-radius: 11px;
+  font-size: 12px;
+}
+
+#root:has(.minimal-shell) .uninstall-residual-preview,
+#root:has(.minimal-shell) .uninstall-cleanup-progress {
+  margin: 0 14px 8px;
+  max-height: 48px;
+}
+
+.clear-confirm-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  color: #ffd8de;
+  background:
+    linear-gradient(135deg, rgba(255, 82, 110, 0.24), rgba(255, 255, 255, 0.08)),
+    rgba(255, 65, 96, 0.12);
+}
+
+.clear-confirm-copy {
+  display: grid;
+  gap: 8px;
+}
+
+.clear-confirm-copy strong {
+  color: #ffffff;
+  font-size: 22px;
+  line-height: 1.15;
+}
+
+.clear-confirm-copy span {
+  color: rgba(247, 244, 255, 0.68);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.clear-confirm-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.clear-confirm-secondary,
+.clear-confirm-primary {
+  min-height: 42px;
+  border: 0;
+  border-radius: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-weight: 800;
+}
+
+.clear-confirm-secondary {
+  color: rgba(247, 244, 255, 0.78);
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.clear-confirm-secondary:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.clear-confirm-primary {
+  background:
+    linear-gradient(135deg, rgba(255, 35, 62, 0.96), rgba(255, 86, 112, 0.9)),
+    rgba(255, 35, 62, 0.86);
+}
+
+.clear-confirm-primary:hover {
+  background:
+    linear-gradient(135deg, rgba(255, 20, 48, 1), rgba(255, 66, 92, 0.96)),
+    rgba(255, 20, 48, 0.96);
+}
+
+.clear-confirm-primary:disabled {
+  cursor: not-allowed;
+  opacity: 0.58;
+}
+
+.clear-confirm-primary.is-success {
+  color: #162016;
+  background:
+    linear-gradient(135deg, rgba(225, 255, 192, 0.96), rgba(126, 242, 224, 0.94)),
+    rgba(225, 255, 192, 0.86);
+}
+
+.archive-password-card {
+  width: min(460px, calc(100vw - 48px));
+}
+
+.archive-password-card.is-verifying .clear-confirm-icon,
+.archive-password-card.is-success .clear-confirm-icon {
+  animation: softPulse 880ms ease-in-out infinite;
+}
+
+.archive-password-card.is-success .clear-confirm-icon {
+  color: #162016;
+  background:
+    linear-gradient(135deg, rgba(225, 255, 192, 0.95), rgba(126, 242, 224, 0.92)),
+    rgba(225, 255, 192, 0.78);
+}
+
+.archive-password-field {
+  min-width: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.archive-password-field > span {
+  color: #d8c2ff;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.archive-password-field .password-row {
+  min-height: 44px;
+  border: 1px solid rgba(224, 255, 210, 0.18);
+  border-radius: 15px;
+  padding: 0 12px;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.035)),
+    rgba(20, 20, 31, 0.62);
+}
+
+.archive-password-field input {
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  color: #ffffff;
+  background: transparent;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.archive-password-list {
+  max-height: min(220px, 34vh);
+  display: grid;
+  gap: 10px;
+  overflow: auto;
+  padding-right: 4px;
+}
+
+.archive-password-list::-webkit-scrollbar {
+  width: 7px;
+}
+
+.archive-password-list::-webkit-scrollbar-track {
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.archive-password-list::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(225, 255, 192, 0.9), rgba(186, 136, 255, 0.78));
+}
+
+.archive-password-item > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.drop-center {
+  align-self: center;
+  justify-self: center;
+  width: min(420px, calc(100% - 48px));
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  text-align: center;
+  color: #f5f1ff;
+}
+
+.has-files .drop-center {
+  padding: 6px 0 12px;
+  gap: 8px;
+}
+
+.has-files .drop-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+}
+
+.has-files .drop-icon svg {
+  width: 31px;
+  height: 31px;
+}
+
+.has-files .drop-title {
+  font-size: 23px;
+}
+
+.drop-icon {
+  width: 74px;
+  height: 74px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 22px;
+  padding: 0;
+  color: #f3e7ff;
+  background:
+    radial-gradient(circle at 50% 22%, rgba(255, 248, 174, 0.3), transparent 38%),
+    rgba(255, 255, 255, 0.08);
+  display: grid;
+  place-items: center;
+}
+
+.drop-icon:hover,
+.drop-icon:focus-visible {
+  outline: 0;
+  color: #ffffff;
+  border-color: rgba(216, 188, 255, 0.6);
+}
+
+.drop-title {
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.drop-meta {
+  min-height: 22px;
+  color: rgba(247, 244, 255, 0.64);
+  font-size: 14px;
+}
+
+.file-list {
+  max-height: 132px;
+  padding: 0 18px 18px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  overflow: auto;
+}
+
+.file-row {
+  min-width: 0;
+  height: 50px;
+  border-radius: 16px;
+  padding: 0 8px 0 10px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+}
+
+.file-info {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+
+.file-name {
+  min-width: 0;
+  overflow: hidden;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.file-detail {
+  color: rgba(247, 244, 255, 0.58);
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+.file-list.is-table {
+  max-height: 176px;
+  padding: 0 8px 18px 18px;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: minmax(0, 1fr);
+  gap: 0;
+  overflow: hidden;
+}
+
+.file-table-shell {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.file-table-row {
+  height: 30px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 112px 72px 28px;
+  align-items: center;
+  gap: 10px;
+}
+
+.file-table-spacer {
+  width: 100%;
+  flex: 0 0 auto;
+}
+
+.file-table-body {
+  min-height: 0;
+  height: 100%;
+  width: calc(100% + 28px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding-right: 42px;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.file-table-body::-webkit-scrollbar {
+  width: 0 !important;
+  height: 0 !important;
+  display: none !important;
+}
+
+.file-table-body::-webkit-scrollbar-button,
+.file-table-body::-webkit-scrollbar-button:single-button,
+.file-table-body::-webkit-scrollbar-button:vertical:start,
+.file-table-body::-webkit-scrollbar-button:vertical:end {
+  width: 0 !important;
+  height: 0 !important;
+  display: none !important;
+  background: transparent !important;
+}
+
+.file-table-body::-webkit-scrollbar-track,
+.file-table-body::-webkit-scrollbar-thumb {
+  display: none !important;
+  background: transparent !important;
+}
+
+.file-table-scrollbar {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  z-index: 3;
+  width: 9px;
+  border-radius: 999px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02)),
+    rgba(13, 12, 25, 0.32);
+  transform: translateY(-50%);
+  overflow: hidden;
+}
+
+.file-table-scrollbar-thumb {
+  position: absolute;
+  top: 0;
+  left: 1px;
+  width: 7px;
+  border: 0;
+  border-radius: 999px;
+  padding: 0;
+  background:
+    linear-gradient(180deg, rgba(226, 255, 191, 0.94), rgba(196, 147, 255, 0.72)),
+    rgba(255, 255, 255, 0.18);
+  appearance: none;
+  cursor: ns-resize;
+}
+
+.file-table-scrollbar-thumb:hover,
+.file-table-scrollbar-thumb:active {
+  background:
+    linear-gradient(180deg, rgba(238, 255, 214, 1), rgba(218, 180, 255, 0.9)),
+    rgba(255, 255, 255, 0.24);
+}
+
+.file-table-row {
+  min-width: 0;
+  height: 30px;
+  padding: 0 8px 0 10px;
+  border-radius: 9px;
+  color: rgba(247, 244, 255, 0.86);
+  font-size: 12px;
+}
+
+.file-table-row:nth-child(even) {
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.file-table-row:hover {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.file-table-name {
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+}
+
+.file-table-name svg {
+  flex: 0 0 auto;
+  color: rgba(247, 244, 255, 0.82);
+}
+
+.file-table-name span,
+.file-table-type,
+.file-table-size {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.file-table-name span {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.file-table-type {
+  color: rgba(247, 244, 255, 0.72);
+}
+
+.file-table-size {
+  color: rgba(247, 244, 255, 0.86);
+  text-align: right;
+}
+
+.file-table-remove {
+  width: 24px;
+  height: 24px;
+  justify-self: end;
+  border-radius: 8px;
+}
+
+.ghost-icon-button {
+  width: 28px;
+  height: 28px;
+  border-radius: 10px;
+  color: rgba(247, 244, 255, 0.72);
+  background: transparent;
+}
+
+.ghost-icon-button:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.quick-area {
+  position: relative;
+  z-index: 5;
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+}
+
+.settings-area > .quick-panel {
+  display: none;
+}
+
+.quick-panel {
+  min-height: 58px;
+  border-radius: 22px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+  gap: 5px;
+  padding: 7px;
+}
+
+.import-quick-panel {
+  min-height: 52px;
+  margin: 0 18px 10px;
+  border-radius: 18px;
+  padding: 6px;
+}
+
+.quick-button {
+  min-width: 0;
+  height: 40px;
+  border: 1px solid transparent;
+  gap: 5px;
+  border-radius: 15px;
+  color: rgba(247, 244, 255, 0.82);
+  background: transparent;
+  font-size: clamp(12px, 2.05vw, 14px);
+  font-weight: 800;
+  padding: 0 5px;
+  white-space: nowrap;
+}
+
+.quick-button span {
+  min-width: 0;
+  overflow: visible;
+  text-overflow: clip;
+  white-space: nowrap;
+}
+
+.quick-button svg {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+}
+
+.quick-button:hover,
+.quick-button[aria-expanded="true"] {
+  color: #ffffff;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.065)),
+    rgba(24, 26, 38, 0.34);
+}
+
+.quick-button[aria-expanded="true"] {
+  border-color: rgba(224, 255, 210, 0.22);
+}
+
+.settings-popover {
+  position: static;
+  z-index: 60;
+  width: min(320px, calc(100% - 160px));
+  border-radius: 16px;
+  padding: 10px;
+  overflow: visible;
+}
+
+.uninstall-popover {
+  width: min(540px, calc(100% - 28px));
+  max-height: min(360px, calc(100vh - 250px));
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  overflow: hidden;
+}
+
+.settings-head {
+  min-height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.settings-title {
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.settings-close {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+}
+
+.settings-grid {
+  position: relative;
+  z-index: 20;
+  margin-top: 8px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  isolation: isolate;
+}
+
+.uninstall-grid {
+  min-height: 0;
+  padding-right: 4px;
+  align-content: start;
+  overflow-y: auto;
+}
+
+.setting-field,
+.setting-check,
+.setting-note {
+  min-width: 0;
+  border-radius: 16px;
+}
+
+.setting-field {
+  position: relative;
+  z-index: 1;
+  min-height: 54px;
+  padding: 8px;
+  display: grid;
+  gap: 5px;
+}
+
+.setting-field:has(.glass-select.is-open) {
+  z-index: 520;
+}
+
+.setting-field span,
+.setting-check span,
+.setting-note {
+  color: rgba(247, 244, 255, 0.82);
+  font-size: 12px;
+}
+
+.setting-field input[type="password"],
+.glass-select-trigger,
+.number-stepper {
+  width: 100%;
+  height: 32px;
+  border: 1px solid rgba(224, 255, 210, 0.22);
+  border-radius: 12px;
+  color: #ffffff;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.035)),
+    rgba(19, 21, 31, 0.44);
+  outline: 0;
+  padding: 0 10px;
+}
+
+.glass-select {
+  position: relative;
+  min-width: 0;
+  z-index: 1;
+}
+
+.glass-select.is-open {
+  z-index: 540;
+}
+
+.glass-select-trigger {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+}
+
+.glass-select-trigger span {
+  min-width: 0;
+  overflow: hidden;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.glass-select-trigger svg {
+  flex: 0 0 auto;
+  color: rgba(224, 255, 210, 0.8);
+  transition: transform 160ms ease;
+}
+
+.glass-select.is-open .glass-select-trigger {
+  border-color: rgba(211, 255, 188, 0.34);
+  background:
+    linear-gradient(135deg, rgba(216, 188, 255, 0.1), rgba(163, 255, 225, 0.07)),
+    rgba(0, 0, 0, 0.2);
+}
+
+.glass-select.is-open .glass-select-trigger svg {
+  transform: rotate(180deg);
+}
+
+.glass-select-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 560;
+  max-height: 128px;
+  overflow-y: auto;
+  border: 1px solid rgba(224, 255, 210, 0.18);
+  border-radius: 13px;
+  padding: 4px;
+  background:
+    linear-gradient(145deg, rgba(62, 64, 78, 0.98), rgba(38, 37, 51, 0.98)),
+    rgba(25, 26, 37, 0.98);
+  backdrop-filter: blur(18px) saturate(140%);
+}
+
+.glass-select-option {
+  width: 100%;
+  min-height: 30px;
+  border: 0;
+  border-radius: 9px;
+  padding: 0 10px;
+  color: rgba(247, 244, 255, 0.84);
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-weight: 800;
+}
+
+.glass-select-option:hover,
+.glass-select-option:focus-visible {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.12);
+  outline: 0;
+}
+
+.glass-select-option.is-selected {
+  color: #ffffff;
+  background:
+    linear-gradient(135deg, rgba(255, 87, 120, 0.34), rgba(160, 135, 255, 0.22)),
+    rgba(255, 255, 255, 0.12);
+}
+
+.glass-select.is-compact .glass-select-trigger {
+  padding: 0 9px;
+}
+
+.number-stepper {
+  min-width: 0;
+  padding: 0 4px 0 10px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 24px;
+  align-items: center;
+  gap: 6px;
+}
+
+.number-stepper input {
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  color: #ffffff;
+  background: transparent;
+  outline: 0;
+  font-weight: 800;
+}
+
+.number-stepper input::-webkit-outer-spin-button,
+.number-stepper input::-webkit-inner-spin-button {
+  margin: 0;
+  appearance: none;
+}
+
+.number-stepper input[type="number"] {
+  appearance: textfield;
+}
+
+.number-stepper-actions {
+  height: 26px;
+  border-radius: 9px;
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  overflow: hidden;
+}
+
+.number-stepper-actions button {
+  width: 24px;
+  min-height: 0;
+  border: 0;
+  color: rgba(224, 255, 210, 0.78);
+  background: rgba(255, 255, 255, 0.07);
+  display: grid;
+  place-items: center;
+}
+
+.number-stepper-actions button:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.wide-field {
+  grid-column: 1 / -1;
+}
+
+.target-size-row {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 92px;
+  gap: 8px;
+}
+
+.password-row {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  color: #dbcbff;
+}
+
+.setting-check {
+  min-height: 70px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.setting-check input {
+  width: 17px;
+  height: 17px;
+  accent-color: #9b70ff;
+}
+
+.setting-note {
+  min-height: 70px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.archive-password-note {
+  min-height: 34px;
+  color: #ffeaa8;
+  border: 1px solid rgba(255, 234, 168, 0.22);
+  background:
+    linear-gradient(135deg, rgba(255, 198, 88, 0.12), rgba(255, 91, 120, 0.07)),
+    rgba(255, 255, 255, 0.045);
+  font-size: 12px;
+  font-weight: 800;
+  white-space: normal;
+}
+
+.task-progress {
+  position: relative;
+  z-index: 1;
+  margin-top: 10px;
+  border: 1px solid rgba(224, 255, 210, 0.18);
+  border-radius: 14px;
+  padding: 9px 10px;
+  display: grid;
+  gap: 7px;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.035)),
+    rgba(20, 20, 31, 0.42);
+}
+
+.task-progress-copy {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: rgba(247, 244, 255, 0.86);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.task-progress-copy span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.task-progress-copy strong {
+  flex: 0 0 auto;
+  color: #e0ffd2;
+}
+
+.task-progress-side {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.task-progress-cancel {
+  min-height: 25px;
+  border: 1px solid rgba(255, 178, 190, 0.2);
+  border-radius: 999px;
+  padding: 0 10px;
+  color: rgba(255, 232, 236, 0.9);
+  background:
+    linear-gradient(135deg, rgba(255, 35, 62, 0.24), rgba(255, 105, 126, 0.16)),
+    rgba(255, 255, 255, 0.055);
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.task-progress-cancel:hover {
+  color: #ffffff;
+  border-color: rgba(255, 75, 96, 0.44);
+  background:
+    linear-gradient(135deg, rgba(255, 35, 62, 0.86), rgba(255, 78, 104, 0.72)),
+    rgba(255, 35, 62, 0.52);
+}
+
+.task-progress-track {
+  position: relative;
+  height: 8px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(11, 11, 18, 0.46);
+}
+
+.task-progress-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: inherit;
+  background:
+    linear-gradient(90deg, rgba(224, 255, 210, 0.96), rgba(132, 236, 255, 0.92), rgba(186, 136, 255, 0.82));
+  transition: width 180ms ease;
+}
+
+.task-progress p {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  color: rgba(247, 244, 255, 0.64);
+  font-size: 11px;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.task-progress.is-waiting {
+  border-color: rgba(255, 234, 168, 0.24);
+}
+
+.task-progress.is-waiting .task-progress-fill {
+  background: linear-gradient(90deg, rgba(255, 234, 168, 0.94), rgba(186, 136, 255, 0.76));
+}
+
+.task-progress.is-completed {
+  animation: taskProgressFadeAway 1300ms ease 260ms forwards;
+}
+
+.task-progress.is-completed .task-progress-fill {
+  background: linear-gradient(90deg, rgba(224, 255, 210, 0.98), rgba(115, 255, 189, 0.9));
+}
+
+.task-progress.is-error {
+  border-color: rgba(255, 80, 104, 0.28);
+}
+
+.task-progress.is-error .task-progress-fill {
+  background: linear-gradient(90deg, rgba(255, 83, 106, 0.94), rgba(255, 145, 115, 0.74));
+}
+
+.task-progress.is-cancelled {
+  border-color: rgba(255, 234, 168, 0.22);
+}
+
+.task-progress.is-cancelled .task-progress-fill {
+  background: linear-gradient(90deg, rgba(255, 234, 168, 0.84), rgba(255, 120, 140, 0.62));
+}
+
+@keyframes finishCheckPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.45) rotate(-8deg);
+  }
+
+  62% {
+    opacity: 1;
+    transform: scale(1.14) rotate(0deg);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes finishButtonFloat {
+  0% {
+    opacity: 0.82;
+    transform: translateY(0) scale(0.98);
+  }
+
+  28% {
+    opacity: 1;
+    transform: translateY(-1px) scale(1.02);
+  }
+
+  70% {
+    opacity: 1;
+    transform: translateY(-1px) scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-5px) scale(0.96);
+  }
+}
+
+@keyframes taskProgressFadeAway {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  65% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes softPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+
+  50% {
+    transform: scale(1.035);
+    filter: brightness(1.12);
+  }
+}
+
+.wide-note {
+  grid-column: 1 / -1;
+}
+
+.uninstall-residual {
+  min-height: 44px;
+  font-family: Consolas, "Microsoft YaHei", monospace;
+  font-size: 12px;
+}
+
+.uninstall-grid > .setting-note {
+  min-height: 46px;
+}
+
+.residual-panel {
+  height: 160px;
+  border-radius: 16px;
+  display: grid;
+  grid-template-rows: 38px 114px;
+  overflow: hidden;
+}
+
+.residual-panel-head {
+  min-width: 0;
+  min-height: 38px;
+  padding: 0 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.residual-panel-head strong {
+  color: #d8c2ff;
+  font-size: 12px;
+}
+
+.residual-list {
+  height: 114px;
+  overflow: auto;
+}
+
+.residual-row {
+  min-width: 0;
+  min-height: 38px;
+  padding: 7px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: grid;
+  grid-template-columns: 28px 54px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  color: rgba(247, 244, 255, 0.76);
+  font-family: Consolas, "Microsoft YaHei", monospace;
+  font-size: 12px;
+}
+
+.residual-row:last-child {
+  border-bottom: 0;
+}
+
+.residual-row span {
+  color: #d8c2ff;
+}
+
+.residual-row strong {
+  color: #ffffff;
+  font-weight: 800;
+}
+
+.residual-row p {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.settings-actions {
+  margin-top: 12px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.uninstall-actions {
+  min-height: 52px;
+  margin: 12px -14px -14px;
+  padding: 10px 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.settings-run {
+  min-height: 38px;
+  border-radius: 13px;
+  padding: 0 15px;
+  color: #171421;
+  background: linear-gradient(135deg, #fff1a8, #b28cff 58%, #86fff4);
+  gap: 8px;
+  font-weight: 800;
+}
+
+.settings-run:disabled {
+  cursor: wait;
+  opacity: 0.62;
+}
+
+.settings-run.is-complete {
+  color: #0d2116;
+  background:
+    linear-gradient(135deg, rgba(224, 255, 210, 0.98), rgba(114, 255, 188, 0.94)),
+    rgba(224, 255, 210, 0.86);
+  opacity: 1;
+  animation: finishButtonFloat 1500ms ease forwards;
+}
+
+.settings-run.is-complete svg {
+  animation: finishCheckPop 520ms cubic-bezier(0.18, 1.35, 0.34, 1) both;
+}
+
+.password-row input::placeholder {
+  color: rgba(247, 244, 255, 0.44);
+}
+
+.export-button {
+  color: #181420;
+  background: linear-gradient(135deg, #fff0a5, #9bffed);
+  font-weight: 800;
+}
+
+.export-panel {
+  min-width: 0;
+  height: 74px;
+  border-radius: 22px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px 0 14px;
+}
+
+.top-export-panel {
+  width: min(360px, 48%);
+  height: 58px;
+  border-radius: 18px;
+  padding: 0 10px 0 12px;
+}
+
+.export-copy {
+  min-width: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.export-label {
+  color: #d8c2ff;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.export-path {
+  min-width: 0;
+  overflow: hidden;
+  color: rgba(247, 244, 255, 0.74);
+  font-size: 13px;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.export-button {
+  min-height: 38px;
+  padding: 0 13px;
+  gap: 7px;
+  border-radius: 14px;
+}
+
+@media (max-width: 720px) {
+  body {
+    overflow: auto;
+  }
+
+  .empty-import-stage {
+    padding: 48px 28px 28px;
+  }
+
+  .pandora-import-button {
+    width: min(calc(100vw - 56px), calc(100vh - 76px), 380px);
+    min-height: 0;
+  }
+
+  .has-files {
+    width: min(calc(100vw - 24px), calc(100vh - 112px));
+    padding: 40px 0 8px;
+    grid-template-rows: auto auto auto;
+    align-content: start;
+    gap: 10px;
+  }
+
+  .top-line {
+    min-height: 58px;
+    padding: 16px 14px 0;
+  }
+
+  .secondary-icon-button span {
+    display: none;
+  }
+
+  .clear-import-button span {
+    display: inline;
+  }
+
+  .top-export-panel {
+    width: min(280px, 58vw);
+  }
+
+  .top-actions {
+    gap: 8px;
+  }
+
+  .file-list {
+    grid-template-columns: 1fr;
+    max-height: 116px;
+    padding: 0 12px 12px;
+  }
+
+  .file-list.is-table {
+    max-height: 156px;
+    padding: 0 12px 12px;
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .file-table-row {
+    grid-template-columns: minmax(0, 1fr) 78px 58px 26px;
+    gap: 7px;
+  }
+
+  .file-table-row {
+    height: 29px;
+    font-size: 11px;
+  }
+
+  .settings-popover {
+    position: static;
+    width: min(310px, calc(100% - 92px));
+    margin-top: 4px;
+  }
+
+  .app-settings-card {
+    width: min(520px, calc(100vw - 28px));
+    min-height: min(500px, calc(100vh - 28px));
+    max-height: calc(100vh - 28px);
+    padding: 14px;
+  }
+
+  .app-settings-body {
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .app-settings-menu {
+    grid-template-columns: 1fr;
+  }
+
+  .app-settings-content {
+    max-height: none;
+  }
+
+  .app-about-hero {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .app-about-hero .settings-mini-button {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+
+  .uninstall-popover {
+    width: min(500px, calc(100% - 24px));
+    max-height: min(330px, calc(100vh - 246px));
+  }
+
+  .settings-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+}
+
+/* Dark Magic Glass visible refresh */
+.app-shell::before {
+  background:
+    radial-gradient(circle at 72% 16%, rgba(205, 181, 255, 0.18), transparent 36%),
+    radial-gradient(circle at 50% 50%, rgba(115, 80, 190, 0.16), transparent 32%),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.018)),
+    linear-gradient(160deg, var(--app-bg), var(--app-bg-deep) 72%);
+}
+
+.app-shell::after {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 34%),
+    radial-gradient(circle at 50% 36%, rgba(255, 211, 106, 0.055), transparent 28%);
+  opacity: 0.86;
+}
+
+.glass-panel,
+.feature-tabs,
+.export-panel,
+.file-list-item,
+.file-table-row,
+.minimal-action-panel,
+.minimal-context-menu {
+  border: 1px solid var(--border-soft);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.045)),
+    var(--panel-bg);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 18px 50px rgba(8, 8, 14, 0.22);
+  backdrop-filter: blur(24px) saturate(132%);
+}
+
+.primary-button,
+.danger-button,
+.icon-button,
+.feature-tab,
+.minimal-action-button,
+.minimal-settings-button,
+.export-button,
+.ghost-icon-button,
+.window-chrome button {
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    background 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.primary-button:active,
+.danger-button:active,
+.icon-button:active,
+.feature-tab:active,
+.minimal-action-button:active,
+.minimal-settings-button:active,
+.export-button:active,
+.ghost-icon-button:active,
+.window-chrome button:active {
+  transform: scale(0.98);
+}
+
+.primary-button,
+.danger-button {
+  min-height: 40px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  padding: 0 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.primary-button {
+  color: #171522;
+  background:
+    linear-gradient(135deg, var(--accent-lime), var(--accent-mint) 62%, rgba(205, 181, 255, 0.92)),
+    var(--accent-mint);
+  box-shadow:
+    0 0 0 1px rgba(154, 247, 212, 0.24),
+    0 16px 34px rgba(154, 247, 212, 0.12);
+}
+
+.primary-button:hover:enabled {
+  box-shadow:
+    0 0 0 1px rgba(255, 211, 106, 0.34),
+    0 18px 42px rgba(154, 247, 212, 0.18);
+  filter: brightness(1.05);
+}
+
+.danger-button {
+  color: var(--danger-text);
+  border-color: rgba(255, 232, 238, 0.13);
+  background:
+    linear-gradient(135deg, rgba(150, 82, 101, 0.86), rgba(104, 70, 94, 0.7)),
+    var(--danger-bg);
+}
+
+.danger-button:hover:enabled {
+  color: #ffffff;
+  border-color: rgba(255, 232, 238, 0.32);
+  background:
+    linear-gradient(135deg, rgba(176, 88, 110, 0.9), rgba(134, 78, 108, 0.78)),
+    var(--danger-bg);
+  box-shadow: 0 14px 32px rgba(150, 82, 101, 0.24);
+}
+
+.primary-button:disabled,
+.danger-button:disabled,
+.icon-button:disabled,
+.feature-tab:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+}
+
+.icon-button {
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 11px;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.icon-button:hover:enabled {
+  color: #ffffff;
+  border-color: rgba(154, 247, 212, 0.28);
+  background: rgba(154, 247, 212, 0.12);
+}
+
+.is-empty {
+  padding: 56px 32px 28px;
+}
+
+.empty-import-stage {
+  padding: 34px;
+}
+
+.empty-drop-card {
+  position: relative;
+  width: min(390px, calc(100vw - 72px), calc(100vh - 96px));
+  min-height: 438px;
+  border-radius: 28px;
+  padding: 34px 32px 30px;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 18px;
+  overflow: hidden;
+  text-align: center;
+  animation: glassPageIn 220ms ease both;
+}
+
+.empty-drop-card::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px dashed rgba(205, 181, 255, 0.36);
+  border-radius: 22px;
+  pointer-events: none;
+}
+
+.empty-drop-card.is-dragging {
+  border-color: rgba(154, 247, 212, 0.56);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 0 0 1px rgba(154, 247, 212, 0.2),
+    0 26px 70px rgba(154, 247, 212, 0.14);
+}
+
+.empty-orbit {
+  position: absolute;
+  width: 210px;
+  height: 210px;
+  border-radius: 999px;
+  background:
+    radial-gradient(circle, rgba(205, 181, 255, 0.3), transparent 58%),
+    radial-gradient(circle at 56% 64%, rgba(255, 211, 106, 0.14), transparent 44%);
+  filter: blur(8px);
+  pointer-events: none;
+}
+
+.empty-box-frame {
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin-bottom: 2px;
+  transform: scale(0.92);
+}
+
+.empty-box-frame::after {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  width: 172px;
+  height: 24px;
+  border-radius: 999px;
+  background: radial-gradient(ellipse, rgba(255, 211, 106, 0.28), transparent 70%);
+  filter: blur(9px);
+}
+
+.empty-card-copy {
+  position: relative;
+  display: grid;
+  gap: 8px;
+}
+
+.empty-card-copy strong {
+  color: var(--text-main);
+  font-size: 26px;
+  line-height: 1.15;
+}
+
+.empty-card-copy span,
+.empty-drop-card small {
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.empty-drop-card small {
+  color: var(--text-muted);
+}
+
+.empty-primary-button {
+  min-width: 152px;
+}
+
+.has-files {
+  width: min(560px, calc(100vw - 24px), calc(100vh - 48px));
+  padding: 48px 0 10px;
+  gap: 12px;
+  animation: glassPageIn 220ms ease both;
+}
+
+.import-zone {
+  border-radius: 28px;
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015)),
+    rgba(22, 23, 32, 0.16);
+}
+
+.top-line {
+  min-height: 72px;
+  padding: 18px 18px 0;
+  align-items: stretch;
+}
+
+.top-export-panel {
+  min-width: 0;
+  min-height: 58px;
+  border-radius: 18px;
+  padding: 10px 12px 10px 16px;
+}
+
+.export-label {
+  color: var(--text-secondary);
+}
+
+.export-path {
+  color: var(--text-main);
+}
+
+.export-button {
+  color: #171522;
+  border: 0;
+  border-radius: 13px;
+  background:
+    linear-gradient(135deg, var(--accent-lime), var(--accent-mint)),
+    var(--accent-mint);
+  box-shadow: 0 12px 26px rgba(154, 247, 212, 0.13);
+}
+
+.export-button:hover {
+  filter: brightness(1.05);
+}
+
+.clear-import-button {
+  min-height: 58px;
+  height: 58px;
+  border-radius: 18px;
+  padding: 0 15px;
+}
+
+.drop-center {
+  width: min(430px, calc(100% - 44px));
+  min-height: 138px;
+  border: 1px solid rgba(205, 181, 255, 0.18);
+  border-radius: 24px;
+  padding: 18px 18px 16px;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  justify-items: start;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  background:
+    radial-gradient(circle at 14% 26%, rgba(205, 181, 255, 0.22), transparent 34%),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.04)),
+    var(--panel-bg);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 18px 48px rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(22px) saturate(130%);
+}
+
+.has-files .drop-center {
+  padding: 16px;
+}
+
+.has-files .drop-title {
+  font-size: 22px;
+}
+
+.drop-status-copy {
+  min-width: 0;
+  display: grid;
+  gap: 5px;
+}
+
+.drop-status-pill {
+  min-width: 0;
+  border: 1px solid rgba(154, 247, 212, 0.24);
+  border-radius: 999px;
+  padding: 6px 9px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #dffff4;
+  background: rgba(154, 247, 212, 0.12);
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.drop-status-pill svg {
+  color: var(--accent-mint);
+}
+
+.drop-icon {
+  border-color: rgba(205, 181, 255, 0.24);
+  background:
+    radial-gradient(circle at 50% 26%, rgba(255, 211, 106, 0.24), transparent 42%),
+    linear-gradient(145deg, rgba(205, 181, 255, 0.2), rgba(154, 247, 212, 0.07)),
+    rgba(255, 255, 255, 0.075);
+  box-shadow: 0 0 28px rgba(205, 181, 255, 0.16);
+}
+
+.drop-icon:hover,
+.drop-icon:focus-visible {
+  border-color: rgba(154, 247, 212, 0.48);
+  box-shadow: 0 0 34px rgba(154, 247, 212, 0.18);
+  transform: translateY(-1px);
+}
+
+.feature-tabs {
+  min-height: 60px;
+  border-radius: 20px;
+  padding: 7px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.import-quick-panel {
+  margin: 0 18px 12px;
+}
+
+.settings-area > .feature-tabs {
+  display: none;
+}
+
+.feature-tab {
+  min-width: 0;
+  height: 44px;
+  border: 1px solid transparent;
+  border-radius: 15px;
+  padding: 0 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: rgba(244, 241, 255, 0.78);
+  background: rgba(255, 255, 255, 0.045);
+  font-size: clamp(11px, 2vw, 13px);
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.feature-tab svg {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  color: var(--accent-purple);
+}
+
+.feature-tab span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.feature-tab:hover {
+  color: #ffffff;
+  border-color: rgba(205, 181, 255, 0.24);
+  background: rgba(205, 181, 255, 0.13);
+}
+
+.feature-tab.is-selected,
+.feature-tab[aria-expanded="true"] {
+  color: var(--text-main);
+  border-color: var(--border-glow);
+  background:
+    linear-gradient(135deg, rgba(205, 181, 255, 0.24), rgba(154, 247, 212, 0.13)),
+    rgba(255, 255, 255, 0.11);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 0 24px rgba(205, 181, 255, 0.18);
+}
+
+.file-list {
+  max-height: 150px;
+  padding: 0 18px 18px;
+  gap: 9px;
+}
+
+.file-list-item {
+  min-width: 0;
+  min-height: 58px;
+  border-radius: 17px;
+  padding: 9px 9px 9px 11px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  animation: fileItemIn 220ms ease both;
+}
+
+.file-list-item:hover,
+.file-table-row:hover {
+  border-color: rgba(154, 247, 212, 0.22);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.19), rgba(255, 255, 255, 0.06)),
+    rgba(84, 86, 104, 0.62);
+  transform: translateY(-1px);
+}
+
+.file-list-item-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: var(--accent-purple);
+  background: rgba(205, 181, 255, 0.12);
+}
+
+.file-remove-button:hover:enabled,
+.file-table-remove:hover {
+  color: #ffffff;
+  border-color: rgba(255, 232, 238, 0.28);
+  background: rgba(150, 82, 101, 0.34);
+}
+
+.file-table-row {
+  border-radius: 11px;
+  margin-bottom: 5px;
+}
+
+.custom-scrollbar::before,
+.file-table-scrollbar {
+  background:
+    linear-gradient(180deg, rgba(205, 181, 255, 0.12), rgba(154, 247, 212, 0.035)),
+    rgba(255, 255, 255, 0.035);
+}
+
+.custom-scrollbar-thumb,
+.file-table-scrollbar-thumb {
+  background:
+    linear-gradient(180deg, var(--accent-gold), var(--accent-mint), var(--accent-purple)),
+    rgba(255, 255, 255, 0.22);
+}
+
+.corner-settings-button {
+  color: #1c1926;
+  border-color: rgba(255, 211, 106, 0.24);
+  background:
+    linear-gradient(135deg, rgba(255, 211, 106, 0.94), rgba(154, 247, 212, 0.9)),
+    rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 0 0 1px rgba(255, 211, 106, 0.18),
+    0 14px 34px rgba(154, 247, 212, 0.12);
+}
+
+.corner-settings-button svg {
+  color: #1c1926;
+}
+
+.corner-settings-button:hover {
+  color: #11101a;
+  border-color: rgba(154, 247, 212, 0.48);
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+
+.minimal-action-panel {
+  position: relative;
+  border-radius: 20px;
+  padding: 12px;
+  overflow: hidden;
+}
+
+.minimal-action-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(205, 181, 255, 0.2), transparent 42%),
+    rgba(16, 17, 25, 0.38);
+  backdrop-filter: blur(8px);
+}
+
+.minimal-action-grid {
+  gap: 8px;
+}
+
+.minimal-action-button {
+  height: 40px;
+  border-color: rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.045)),
+    rgba(72, 74, 91, 0.5);
+}
+
+.minimal-action-button:hover:enabled {
+  border-color: rgba(205, 181, 255, 0.32);
+  box-shadow: 0 0 22px rgba(205, 181, 255, 0.15);
+}
+
+.minimal-settings-button {
+  border-radius: 14px;
+  background:
+    linear-gradient(135deg, var(--accent-gold), var(--accent-lime) 45%, var(--accent-mint)),
+    var(--accent-mint);
+  box-shadow: 0 14px 30px rgba(154, 247, 212, 0.14);
+}
+
+.minimal-settings-button:hover {
+  filter: brightness(1.05);
+}
+
+.clear-confirm-backdrop,
+.app-settings-backdrop {
+  animation: glassFadeIn 180ms ease both;
+}
+
+@keyframes glassPageIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes glassFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fileItemIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+html[data-theme="light"] {
+  color: #172033;
+}
+
+html[data-theme="light"] * {
+  scrollbar-color: rgba(38, 155, 138, 0.48) rgba(28, 44, 62, 0.08);
+}
+
+html[data-theme="light"] *::-webkit-scrollbar-track {
+  background: rgba(28, 44, 62, 0.06);
+}
+
+html[data-theme="light"] *::-webkit-scrollbar-thumb {
+  background:
+    linear-gradient(180deg, rgba(81, 220, 196, 0.88), rgba(108, 135, 255, 0.58)),
+    rgba(28, 44, 62, 0.16);
+  background-clip: padding-box;
+}
+
+html[data-theme="light"] #root {
+  --app-window-bg: #f7f9fc;
+  --app-window-bg-deep: #edf3f8;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(238, 244, 250, 0.78)),
+    radial-gradient(circle at 50% 14%, rgba(127, 255, 232, 0.16), transparent 44%),
+    #f7f9fc;
+}
+
+html[data-theme="light"] #root:has(.minimal-shell) {
+  background: transparent;
+}
+
+html[data-theme="light"] .app-shell::before {
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(236, 244, 251, 0.72)),
+    radial-gradient(circle at 18% 16%, rgba(124, 255, 231, 0.2), transparent 34%),
+    radial-gradient(circle at 80% 72%, rgba(129, 155, 255, 0.12), transparent 36%),
+    #f4f8fb;
+}
+
+html[data-theme="light"] .app-shell::after {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.72), transparent 38%),
+    linear-gradient(90deg, rgba(30, 62, 86, 0.035), transparent 45%, rgba(30, 62, 86, 0.03));
+  opacity: 1;
+}
+
+html[data-theme="light"] .quick-panel,
+html[data-theme="light"] .settings-popover,
+html[data-theme="light"] .corner-settings-button,
+html[data-theme="light"] .app-settings-trigger,
+html[data-theme="light"] .app-settings-card,
+html[data-theme="light"] .app-settings-section,
+html[data-theme="light"] .app-settings-toggle,
+html[data-theme="light"] .app-about-hero,
+html[data-theme="light"] .app-update-result,
+html[data-theme="light"] .export-panel,
+html[data-theme="light"] .file-row,
+html[data-theme="light"] .setting-field,
+html[data-theme="light"] .setting-check,
+html[data-theme="light"] .setting-note,
+html[data-theme="light"] .residual-panel,
+html[data-theme="light"] .minimal-action-panel,
+html[data-theme="light"] .minimal-context-menu,
+html[data-theme="light"] .clear-confirm-card,
+html[data-theme="light"] .uninstall-confirm-card {
+  border-color: rgba(34, 57, 78, 0.12);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(247, 251, 252, 0.72)),
+    rgba(255, 255, 255, 0.84);
+}
+
+html[data-theme="light"] .window-chrome button,
+html[data-theme="light"] .secondary-icon-button,
+html[data-theme="light"] .settings-close,
+html[data-theme="light"] .theme-preset-button,
+html[data-theme="light"] .minimal-action-button,
+html[data-theme="light"] .minimal-context-item,
+html[data-theme="light"] .minimal-tool-back {
+  color: rgba(28, 39, 55, 0.76);
+  border-color: rgba(34, 57, 78, 0.1);
+  background: rgba(24, 47, 68, 0.055);
+}
+
+html[data-theme="light"] .window-chrome button:hover,
+html[data-theme="light"] .secondary-icon-button:hover:enabled,
+html[data-theme="light"] .minimal-action-button:hover:enabled,
+html[data-theme="light"] .minimal-context-item:hover {
+  color: #142033;
+  background: rgba(35, 190, 166, 0.13);
+}
+
+html[data-theme="light"] .window-chrome button:last-child:hover {
+  color: #ffffff;
+  border-color: rgba(230, 69, 92, 0.34);
+}
+
+html[data-theme="light"] .app-settings-head div,
+html[data-theme="light"] .app-settings-section-copy strong,
+html[data-theme="light"] .app-settings-toggle strong,
+html[data-theme="light"] .app-about-title strong,
+html[data-theme="light"] .quick-button span,
+html[data-theme="light"] .file-name,
+html[data-theme="light"] .drop-title,
+html[data-theme="light"] .minimal-tool-title,
+html[data-theme="light"] .minimal-panel-meta strong,
+html[data-theme="light"] .minimal-uninstall-card strong,
+html[data-theme="light"] .clear-confirm-copy strong,
+html[data-theme="light"] .uninstall-confirm-card .uninstall-confirm-copy strong {
+  color: #172033;
+}
+
+html[data-theme="light"] .app-settings-section-copy span,
+html[data-theme="light"] .app-settings-toggle span,
+html[data-theme="light"] .app-settings-section-copy small,
+html[data-theme="light"] .app-about-title span,
+html[data-theme="light"] .app-about-title small,
+html[data-theme="light"] .app-update-result span,
+html[data-theme="light"] .app-update-result small,
+html[data-theme="light"] .file-detail,
+html[data-theme="light"] .drop-meta,
+html[data-theme="light"] .minimal-tool-field > span,
+html[data-theme="light"] .minimal-panel-meta,
+html[data-theme="light"] .minimal-uninstall-card span,
+html[data-theme="light"] .clear-confirm-copy span,
+html[data-theme="light"] .uninstall-confirm-card .uninstall-confirm-copy span {
+  color: rgba(38, 51, 70, 0.66);
+}
+
+html[data-theme="light"] .app-settings-head svg,
+html[data-theme="light"] .corner-settings-button svg,
+html[data-theme="light"] .app-settings-trigger svg,
+html[data-theme="light"] .quick-button svg,
+html[data-theme="light"] .drop-icon svg,
+html[data-theme="light"] .minimal-tool-head svg {
+  color: #238f81;
+}
+
+html[data-theme="light"] .app-settings-menu-button {
+  color: rgba(38, 51, 70, 0.72);
+  background: rgba(24, 47, 68, 0.055);
+}
+
+html[data-theme="light"] .app-settings-menu-button:hover,
+html[data-theme="light"] .app-settings-menu-button.is-active {
+  color: #122033;
+  background:
+    linear-gradient(135deg, rgba(216, 255, 218, 0.78), rgba(161, 255, 239, 0.56)),
+    rgba(35, 190, 166, 0.12);
+}
+
+html[data-theme="light"] .settings-mini-button,
+html[data-theme="light"] .settings-run,
+html[data-theme="light"] .minimal-settings-button,
+html[data-theme="light"] .minimal-tool-run,
+html[data-theme="light"] .theme-preset-button.is-active,
+html[data-theme="light"] .minimal-archive-mode-switch button.is-active {
+  color: #102033;
+  background:
+    linear-gradient(135deg, #e9ffc9, #87f5e6 64%, #b7d7ff),
+    #87f5e6;
+}
+
+html[data-theme="light"] .settings-mini-button.muted {
+  color: rgba(28, 39, 55, 0.78);
+  background: rgba(24, 47, 68, 0.07);
+}
+
+html[data-theme="light"] .settings-switch {
+  background: rgba(24, 47, 68, 0.12);
+}
+
+html[data-theme="light"] .settings-switch span {
+  background: #ffffff;
+}
+
+html[data-theme="light"] .settings-switch.is-on {
+  background: linear-gradient(135deg, rgba(161, 255, 239, 0.88), rgba(202, 226, 255, 0.82));
+}
+
+html[data-theme="light"] .settings-switch.is-on span {
+  background: #142033;
+}
+
+html[data-theme="light"] .theme-preset-swatch {
+  border-color: rgba(255, 255, 255, 0.9);
+}
+
+html[data-theme="light"] .clear-confirm-backdrop {
+  background: rgba(227, 234, 241, 0.5);
+  backdrop-filter: blur(12px) saturate(112%);
+}
+
+html[data-theme="light"] .uninstall-confirm-titlebar {
+  color: rgba(28, 39, 55, 0.86);
+  border-bottom-color: rgba(34, 57, 78, 0.09);
+  background: rgba(24, 47, 68, 0.04);
+}
+
+html[data-theme="light"] .clear-confirm-secondary {
+  color: rgba(28, 39, 55, 0.76);
+  background: rgba(24, 47, 68, 0.07);
+}
+
+html[data-theme="light"] .clear-confirm-secondary:hover {
+  color: #142033;
+  background: rgba(35, 190, 166, 0.13);
+}
+
+html[data-theme="light"] .archive-password-field > span,
+html[data-theme="light"] .uninstall-residual-preview span,
+html[data-theme="light"] .uninstall-cleanup-progress p span {
+  color: #238f81;
+}
+
+html[data-theme="light"] .archive-password-field .password-row,
+html[data-theme="light"] .setting-field input[type="password"],
+html[data-theme="light"] .glass-select-trigger,
+html[data-theme="light"] .minimal-image-number,
+html[data-theme="light"] .minimal-password-field {
+  color: #172033;
+  border-color: rgba(34, 57, 78, 0.13);
+  background: rgba(255, 255, 255, 0.78);
+}
+
+html[data-theme="light"] .archive-password-field input,
+html[data-theme="light"] .setting-field input[type="password"],
+html[data-theme="light"] .minimal-image-number input,
+html[data-theme="light"] .minimal-password-field input {
+  color: #172033;
+}
+
+html[data-theme="light"] .glass-select-menu {
+  border-color: rgba(34, 57, 78, 0.14);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(247, 251, 252, 0.88)),
+    rgba(255, 255, 255, 0.94);
+}
+
+html[data-theme="light"] .glass-select-option {
+  color: rgba(28, 39, 55, 0.74);
+}
+
+html[data-theme="light"] .glass-select-option:hover,
+html[data-theme="light"] .glass-select-option:focus-visible,
+html[data-theme="light"] .glass-select-option.is-selected {
+  color: #172033;
+  background: rgba(35, 190, 166, 0.12);
+}
+
+html[data-theme="light"] .pandora-import-button,
+html[data-theme="light"] .minimal-shell {
+  color: #172033;
+}
+
+html[data-theme="light"] .drop-icon {
+  color: #238f81;
+  border-color: rgba(34, 57, 78, 0.1);
+  background:
+    radial-gradient(circle at 50% 22%, rgba(147, 255, 236, 0.38), transparent 38%),
+    rgba(255, 255, 255, 0.66);
+}
+
+html[data-theme="light"] .file-table-row {
+  color: rgba(28, 39, 55, 0.8);
+}
+
+html[data-theme="light"] .file-table-row:nth-child(even) {
+  background: rgba(24, 47, 68, 0.04);
+}
+
+html[data-theme="light"] .file-table-row:hover,
+html[data-theme="light"] .file-row:hover {
+  background: rgba(35, 190, 166, 0.1);
+}
+
+html[data-theme="light"] .custom-scrollbar,
+html[data-theme="light"] .file-table-scrollbar {
+  background:
+    linear-gradient(180deg, rgba(24, 47, 68, 0.06), rgba(24, 47, 68, 0.02)),
+    rgba(255, 255, 255, 0.56);
+}
+
+html[data-theme="light"] .custom-scrollbar-thumb,
+html[data-theme="light"] .file-table-scrollbar-thumb {
+  background:
+    linear-gradient(180deg, rgba(92, 224, 199, 0.96), rgba(116, 146, 255, 0.7)),
+    rgba(255, 255, 255, 0.74);
+}
+
+html[data-theme="light"] .minimal-archive-mode-switch,
+html[data-theme="light"] .minimal-option-group,
+html[data-theme="light"] .minimal-action-grid,
+html[data-theme="light"] .minimal-image-card,
+html[data-theme="light"] .minimal-archive-files,
+html[data-theme="light"] .minimal-uninstall-residual-card {
+  color: #172033;
+}
+
+html[data-theme="light"] .minimal-archive-mode-switch {
+  border-color: rgba(34, 57, 78, 0.1);
+  background: rgba(24, 47, 68, 0.06);
+}
+
+html[data-theme="light"] .minimal-archive-mode-switch button,
+html[data-theme="light"] .minimal-option-button,
+html[data-theme="light"] .minimal-clear-import-button {
+  color: rgba(28, 39, 55, 0.72);
+}
+
+html[data-theme="light"] .minimal-option-button,
+html[data-theme="light"] .minimal-image-card,
+html[data-theme="light"] .minimal-archive-files,
+html[data-theme="light"] .minimal-uninstall-residual-card,
+html[data-theme="light"] .minimal-tool-note,
+html[data-theme="light"] .minimal-uninstall-card {
+  border-color: rgba(34, 57, 78, 0.1);
+  background: rgba(24, 47, 68, 0.055);
+}
+
+html[data-theme="light"] .minimal-option-button.is-active {
+  color: #102033;
+  background: linear-gradient(135deg, #e9ffc9, #87f5e6);
+}
+
+html[data-theme="light"] .app-update-result.latest span,
+html[data-theme="light"] .app-update-result.not-available span,
+html[data-theme="light"] .app-update-result.downloaded span {
+  color: #15805b;
+}
+
+html[data-theme="light"] .app-update-result.available span,
+html[data-theme="light"] .app-update-result.downloading span {
+  color: #8a6715;
+}
+
+html[data-theme="light"] .app-update-result.error span {
+  color: #b42348;
+}
+
+html[data-theme="light"] .app-update-result.unavailable span,
+html[data-theme="light"] .app-update-result.unsupported span {
+  color: rgba(38, 51, 70, 0.62);
+}
+
+/* Final Dark Magic Glass component overrides */
+.app-shell.is-empty {
+  padding: 0;
+}
+
+.app-shell.is-empty .empty-import-stage {
+  width: 100%;
+  height: 100%;
+  padding: 46px;
+  place-items: center;
+}
+
+.empty-drop-card.glass-panel {
+  position: relative;
+  width: min(360px, calc(100vw - 96px), calc(100vh - 112px));
+  height: min(360px, calc(100vw - 96px), calc(100vh - 112px));
+  min-height: 0;
+  aspect-ratio: 1 / 1;
+  border: 1px solid rgba(205, 181, 255, 0.28);
+  border-radius: 26px;
+  padding: 22px;
+  display: grid;
+  grid-template-columns: 1fr;
+  justify-items: center;
+  align-content: center;
+  gap: 9px;
+  overflow: hidden;
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 30%, rgba(205, 181, 255, 0.18), transparent 44%),
+    linear-gradient(145deg, rgba(84, 86, 104, 0.72), rgba(50, 51, 66, 0.52)),
+    rgba(72, 74, 91, 0.64);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 0 0 1px rgba(255, 255, 255, 0.035),
+    0 28px 72px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(28px) saturate(136%);
+}
+
+.empty-drop-card.glass-panel::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px dashed rgba(205, 181, 255, 0.42);
+  border-radius: 22px;
+  pointer-events: none;
+}
+
+.empty-drop-card.glass-panel > * {
+  position: relative;
+  z-index: 1;
+  grid-column: 1;
+}
+
+.empty-box-frame {
+  width: 178px;
+  height: 112px;
+  margin-top: -4px;
+}
+
+.empty-box-frame .pandora-box {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(0.64);
+}
+
+.empty-card-copy {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+}
+
+.empty-card-copy strong,
+.empty-card-copy span,
+.empty-drop-card small {
+  display: block;
+}
+
+.empty-card-copy strong {
+  color: #f4f1ff;
+  font-size: 23px;
+  font-weight: 900;
+  line-height: 1.15;
+}
+
+.empty-card-copy span {
+  max-width: 250px;
+  color: #b9b5c8;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.empty-drop-card small {
+  display: none;
+}
+
+.primary-button.empty-primary-button {
+  min-width: 142px;
+  min-height: 36px;
+  border: 1px solid rgba(255, 211, 106, 0.22);
+  border-radius: 15px;
+  padding: 0 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #171522;
+  background:
+    linear-gradient(135deg, #f0f6a8, #9af7d4 62%, rgba(205, 181, 255, 0.92)),
+    #9af7d4;
+  box-shadow:
+    0 0 0 1px rgba(154, 247, 212, 0.18),
+    0 16px 34px rgba(154, 247, 212, 0.14);
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.has-files .drop-center {
+  display: grid;
+}
+
+.feature-tabs.import-quick-panel {
+  border: 1px solid rgba(205, 181, 255, 0.2);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04)),
+    rgba(72, 74, 91, 0.58);
+}
+
+.file-list-item .file-remove-button {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.empty-drop-card.glass-panel .empty-orbit {
+  left: 50%;
+  top: 26%;
+  transform: translate(-50%, -50%);
+}
+
+.empty-drop-card.glass-panel .empty-box-frame {
+  position: absolute;
+  left: 50%;
+  top: 35%;
+  z-index: 2;
+  margin: 0;
+  transform: translate(-50%, -50%);
+}
+
+.empty-drop-card.glass-panel .empty-card-copy {
+  position: absolute;
+  left: 50%;
+  top: 61%;
+  z-index: 2;
+  width: min(280px, calc(100% - 42px));
+  transform: translate(-50%, -50%);
+}
+
+.empty-drop-card.glass-panel .empty-primary-button {
+  position: absolute;
+  left: 50%;
+  bottom: 28px;
+  z-index: 2;
+  transform: translateX(-50%);
+}
+
+.empty-drop-card.glass-panel .empty-primary-button:active {
+  transform: translateX(-50%) scale(0.98);
+}
+
+.app-settings-backdrop.clear-confirm-backdrop {
+  background:
+    radial-gradient(circle at 50% 50%, rgba(205, 181, 255, 0.12), transparent 42%),
+    rgba(10, 11, 18, 0.5);
+  backdrop-filter: blur(14px) saturate(116%);
+}
+
+.app-settings-card {
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background:
+    radial-gradient(circle at 50% 28%, rgba(205, 181, 255, 0.1), transparent 38%),
+    linear-gradient(145deg, rgba(84, 86, 104, 0.72), rgba(48, 50, 64, 0.72)),
+    rgba(45, 47, 61, 0.82);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.035),
+    0 0 42px rgba(205, 181, 255, 0.1),
+    0 0 74px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.app-settings-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 0 1px rgba(205, 181, 255, 0.1),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.app-shell:has(.app-settings-backdrop) .corner-settings-button {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.94);
+}
+
+.app-settings-backdrop.clear-confirm-backdrop {
+  display: grid;
+  place-items: center;
+  padding: 34px;
+}
+
+.app-settings-card {
+  width: min(452px, calc(100vw - 72px));
+  height: min(430px, calc(100vh - 72px));
+  min-height: 0;
+  max-height: calc(100vh - 72px);
+  border-radius: 22px;
+  padding: 14px;
+}
+
+.app-settings-head {
+  min-height: 42px;
+}
+
+.app-settings-body {
+  grid-template-columns: 106px minmax(0, 1fr);
+  gap: 12px;
+}
+
+/* Second round: interaction polish */
+.app-shell,
+.settings-popover,
+.app-settings-card,
+.minimal-action-panel,
+.minimal-tool-panel,
+.clear-confirm-card,
+.uninstall-confirm-card,
+.archive-password-card {
+  animation: uiPanelIn 220ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.settings-popover,
+.app-settings-content,
+.minimal-tool-panel,
+.quick-area {
+  transition:
+    opacity 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.clear-confirm-backdrop {
+  animation: uiFadeIn 180ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.clear-confirm-card,
+.uninstall-confirm-card,
+.archive-password-card {
+  animation: confirmIn 210ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.primary-button,
+.danger-button,
+.icon-button,
+.feature-tab,
+.quick-button,
+.secondary-icon-button,
+.settings-mini-button,
+.settings-run,
+.minimal-action-button,
+.minimal-settings-button,
+.minimal-tool-back,
+.minimal-tool-run,
+.minimal-context-item,
+.export-button,
+.ghost-icon-button,
+.window-chrome button,
+.clear-confirm-primary,
+.clear-confirm-secondary,
+.toast-close {
+  will-change: transform;
+}
+
+.primary-button:hover:enabled,
+.export-button:hover:enabled,
+.settings-run:hover:enabled,
+.minimal-tool-run:hover:enabled,
+.clear-confirm-primary:hover:enabled {
+  border-color: rgba(154, 247, 212, 0.42);
+  box-shadow:
+    0 0 0 1px rgba(154, 247, 212, 0.18),
+    0 14px 34px rgba(154, 247, 212, 0.16);
+}
+
+.danger-button:hover:enabled,
+.clear-import-button:hover:enabled,
+.clear-confirm-primary:hover:enabled {
+  border-color: rgba(255, 232, 238, 0.32);
+}
+
+.feature-tab.is-selected,
+.feature-tab[aria-expanded="true"],
+.quick-button[aria-expanded="true"],
+.minimal-option-button.is-active,
+.theme-preset-button.is-active {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 0 0 1px rgba(205, 181, 255, 0.18),
+    0 0 24px rgba(205, 181, 255, 0.2);
+}
+
+.primary-button:disabled,
+.danger-button:disabled,
+.settings-run:disabled,
+.minimal-action-button:disabled,
+.minimal-tool-run:disabled,
+.clear-confirm-primary:disabled,
+.clear-confirm-secondary:disabled {
+  color: rgba(244, 241, 255, 0.58);
+  opacity: 0.55;
+}
+
+.empty-import-stage.is-dragging .empty-drop-card,
+.import-zone.is-dragging .drop-center {
+  position: relative;
+  overflow: hidden;
+  border-color: rgba(154, 247, 212, 0.62);
+  box-shadow:
+    0 0 0 1px rgba(154, 247, 212, 0.22),
+    0 0 44px rgba(154, 247, 212, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.empty-import-stage.is-dragging .empty-drop-card::after,
+.import-zone.is-dragging .drop-center::after {
+  content: "松开鼠标导入文件";
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  z-index: 4;
+  padding: 6px 12px;
+  border: 1px solid rgba(154, 247, 212, 0.34);
+  border-radius: 999px;
+  color: #e7fff7;
+  background: rgba(23, 28, 38, 0.62);
+  box-shadow: 0 0 22px rgba(154, 247, 212, 0.16);
+  font-size: 12px;
+  font-weight: 900;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.minimal-shell.is-file-dragging .minimal-box-button,
+.minimal-shell.is-dragging .minimal-box-button {
+  filter: drop-shadow(0 0 18px rgba(154, 247, 212, 0.34));
+}
+
+.file-list-item,
+.file-table-row {
+  animation: fileItemIn 220ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.drop-status-copy,
+.drop-status-pill,
+.file-table-size,
+.file-detail {
+  transition:
+    opacity 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.task-progress {
+  animation: uiPanelIn 220ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.task-progress.is-running .task-progress-fill {
+  min-width: 24px;
+}
+
+.task-progress.is-running .task-progress-fill[style*="1%"] {
+  width: 34% !important;
+  background:
+    linear-gradient(90deg, rgba(205, 181, 255, 0.2), rgba(154, 247, 212, 0.96), rgba(255, 211, 106, 0.28));
+  animation: progressIndeterminate 1180ms ease-in-out infinite;
+}
+
+.toast-viewport {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 180;
+  width: min(330px, calc(100vw - 36px));
+  display: grid;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.toast-card {
+  min-width: 0;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 18px;
+  padding: 11px 10px 11px 12px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  color: #f4f1ff;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.045)),
+    rgba(44, 46, 60, 0.82);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 18px 46px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(24px) saturate(132%);
+  animation: toastIn 230ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  pointer-events: auto;
+}
+
+.toast-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  color: #cdb6ff;
+  background: rgba(205, 181, 255, 0.13);
+}
+
+.toast-card.is-success .toast-icon {
+  color: #9af7d4;
+  background: rgba(154, 247, 212, 0.13);
+}
+
+.toast-card.is-error .toast-icon {
+  color: #ffe8ee;
+  background: rgba(150, 82, 101, 0.42);
+}
+
+.toast-card.is-warning .toast-icon {
+  color: #ffd36a;
+  background: rgba(255, 211, 106, 0.14);
+}
+
+.toast-copy {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+
+.toast-copy strong,
+.toast-copy span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.toast-copy strong {
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.toast-copy span {
+  color: rgba(244, 241, 255, 0.66);
+  font-size: 12px;
+}
+
+.toast-close {
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  color: rgba(244, 241, 255, 0.62);
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.toast-close:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.toast-spinner {
+  animation: toastSpin 900ms linear infinite;
+}
+
+@keyframes uiPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes uiFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes confirmIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes toastSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes progressIndeterminate {
+  0% {
+    transform: translateX(-120%);
+  }
+
+  50% {
+    transform: translateX(45%);
+  }
+
+  100% {
+    transform: translateX(160%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 1ms !important;
+  }
+
+  .task-progress.is-running .task-progress-fill[style*="1%"] {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* Targeted UI fixes: seams, compact tool panel, password hint, unified scrollbars */
+#root {
+  background:
+    radial-gradient(circle at 72% 10%, rgba(205, 181, 255, 0.14), transparent 34%),
+    radial-gradient(circle at 50% 36%, rgba(255, 211, 106, 0.04), transparent 30%),
+    linear-gradient(160deg, #292b36 0%, #262833 48%, #20222c 100%);
+}
+
+.app-shell::before,
+.app-shell::after {
+  content: none !important;
+  display: none !important;
+}
+
+.has-files {
+  background: transparent;
+  box-shadow: none;
+}
+
+.has-files .export-panel,
+.has-files .drop-center,
+.has-files .feature-tabs,
+.has-files .file-list-item,
+.has-files .file-table-row {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.11),
+    0 8px 22px rgba(8, 8, 14, 0.11);
+}
+
+.has-files .drop-center {
+  overflow: hidden;
+}
+
+.settings-popover {
+  position: fixed;
+  left: clamp(54px, 12vw, 76px);
+  right: clamp(54px, 12vw, 76px);
+  bottom: 18px;
+  z-index: 86;
+  width: auto;
+  max-height: min(236px, calc(100vh - 132px));
+  padding: 10px 12px 12px;
+  border-radius: 18px;
+  overflow: visible;
+  transform: translateY(0);
+  animation: compactToolIn 220ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  box-shadow:
+    0 0 0 1px rgba(205, 181, 255, 0.11),
+    0 18px 42px rgba(8, 8, 14, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.settings-head {
+  min-height: 30px;
+}
+
+.settings-title {
+  font-size: 14px;
+}
+
+.settings-close {
+  width: 30px;
+  height: 30px;
+  border-radius: 12px;
+}
+
+.settings-grid {
+  margin-top: 7px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.settings-grid .wide-field {
+  grid-column: 1 / -1;
+}
+
+.setting-field {
+  min-height: 50px;
+  padding: 7px 8px;
+  border-radius: 14px;
+}
+
+.setting-field span,
+.setting-check span,
+.setting-note {
+  font-size: 11px;
+}
+
+.setting-field input[type="password"],
+.glass-select-trigger,
+.number-stepper {
+  height: 30px;
+  border-radius: 11px;
+}
+
+.password-row.is-disabled {
+  color: rgba(255, 232, 168, 0.88);
+}
+
+.password-row.is-disabled input {
+  color: rgba(255, 232, 168, 0.82);
+  border-color: rgba(255, 211, 106, 0.22);
+  background:
+    linear-gradient(135deg, rgba(255, 211, 106, 0.09), rgba(255, 110, 138, 0.045)),
+    rgba(20, 21, 31, 0.42);
+}
+
+.password-row.is-disabled input::placeholder {
+  color: rgba(255, 232, 168, 0.82);
+  opacity: 1;
+}
+
+.archive-password-note {
+  display: none !important;
+}
+
+.settings-actions {
+  margin-top: 8px;
+  justify-content: flex-end;
+}
+
+.settings-run {
+  min-height: 38px;
+  padding: 0 16px;
+}
+
+.settings-popover .task-progress {
+  margin-top: 8px;
+  padding: 8px;
+}
+
+* {
+  scrollbar-color: rgba(154, 247, 212, 0.76) rgba(26, 28, 39, 0.26);
+  scrollbar-width: thin;
+}
+
+*::-webkit-scrollbar {
+  width: 14px;
+  height: 14px;
+  background: transparent;
+}
+
+*::-webkit-scrollbar-track {
+  margin: 10px 0;
+  border-radius: 999px;
+  background: rgba(18, 20, 31, 0.32);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.055),
+    inset 0 8px 18px rgba(0, 0, 0, 0.08);
+}
+
+*::-webkit-scrollbar-thumb {
+  min-height: 46px;
+  border: 4px solid transparent;
+  border-radius: 999px;
+  background:
+    linear-gradient(180deg, rgba(255, 211, 106, 0.96), rgba(154, 247, 212, 0.92) 48%, rgba(205, 181, 255, 0.9)),
+    rgba(255, 255, 255, 0.16);
+  background-clip: padding-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background:
+    linear-gradient(180deg, rgba(255, 226, 134, 1), rgba(174, 255, 226, 0.98) 48%, rgba(221, 202, 255, 0.98)),
+    rgba(255, 255, 255, 0.22);
+  background-clip: padding-box;
+}
+
+*::-webkit-scrollbar-button,
+*::-webkit-scrollbar-button:single-button,
+*::-webkit-scrollbar-button:vertical:start,
+*::-webkit-scrollbar-button:vertical:end,
+*::-webkit-scrollbar-button:horizontal:start,
+*::-webkit-scrollbar-button:horizontal:end {
+  width: 0 !important;
+  height: 0 !important;
+  display: none !important;
+  background: transparent !important;
+}
+
+.custom-scrollbar,
+.file-table-scrollbar,
+.minimal-scrollbar,
+.minimal-residual-scrollbar {
+  width: 14px;
+  border-radius: 999px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.018)),
+    rgba(18, 20, 31, 0.32);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.055);
+}
+
+.custom-scrollbar {
+  right: 12px;
+}
+
+.custom-scrollbar::before {
+  display: none;
+}
+
+.custom-scrollbar-thumb,
+.file-table-scrollbar-thumb,
+.minimal-scrollbar span,
+.minimal-residual-scrollbar-thumb {
+  left: 3px;
+  right: auto;
+  width: 8px;
+  border: 0;
+  border-radius: 999px;
+  background:
+    linear-gradient(180deg, rgba(255, 211, 106, 0.98), rgba(154, 247, 212, 0.94) 48%, rgba(205, 181, 255, 0.92)),
+    rgba(255, 255, 255, 0.16);
+  box-shadow: 0 0 14px rgba(154, 247, 212, 0.16);
+}
+
+.custom-scrollbar-thumb:hover,
+.custom-scrollbar-thumb:active,
+.file-table-scrollbar-thumb:hover,
+.file-table-scrollbar-thumb:active,
+.minimal-scrollbar span:hover,
+.minimal-residual-scrollbar-thumb:hover {
+  background:
+    linear-gradient(180deg, rgba(255, 226, 134, 1), rgba(174, 255, 226, 1) 48%, rgba(221, 202, 255, 1)),
+    rgba(255, 255, 255, 0.22);
+}
+
+.file-table-scrollbar {
+  right: 2px;
+}
+
+@keyframes compactToolIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Final visual corrections requested after preview */
+.settings-popover {
+  border-color: rgba(205, 181, 255, 0.24) !important;
+  background:
+    radial-gradient(circle at 18% 12%, rgba(205, 181, 255, 0.18), transparent 34%),
+    linear-gradient(145deg, #55576a 0%, #494b5d 48%, #3f4151 100%) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  opacity: 1 !important;
+}
+
+.settings-popover::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.11), transparent 42%),
+    radial-gradient(circle at 74% 18%, rgba(154, 247, 212, 0.08), transparent 34%);
+}
+
+.settings-popover .setting-field,
+.settings-popover .setting-check,
+.settings-popover .setting-note {
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.035)),
+    #464858 !important;
+}
+
+.settings-popover .glass-select-trigger,
+.settings-popover .password-row input,
+.settings-popover .number-stepper {
+  background: #363846 !important;
+}
+
+/* 图片压缩复用格式转换同一套 settings-popover 外层，仅调整内部控件排列。 */
+.settings-popover.is-image-compress .image-compress-grid {
+  min-height: 0 !important;
+  margin-top: 7px !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 7px !important;
+}
+
+.settings-popover.is-image-compress .setting-field {
+  min-width: 0 !important;
+  min-height: 50px !important;
+  padding: 7px 8px !important;
+  gap: 5px !important;
+  border-radius: 14px !important;
+  align-content: start !important;
+}
+
+.settings-popover.is-image-compress .image-size-field {
+  position: relative !important;
+  overflow: visible !important;
+}
+
+.settings-popover.is-image-compress .setting-field > span {
+  min-height: auto !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+}
+
+.settings-popover.is-image-compress .target-size-row {
+  position: relative !important;
+  width: 100% !important;
+  display: block !important;
+}
+
+.settings-popover.is-image-compress .number-stepper {
+  grid-template-columns: minmax(0, 1fr) !important;
+  width: 108px !important;
+  height: 30px !important;
+  margin: 0 auto !important;
+  padding: 0 10px !important;
+  border-radius: 11px !important;
+}
+
+.settings-popover.is-image-compress .number-stepper input {
+  min-width: 56px !important;
+  overflow: visible !important;
+  color: #ffffff !important;
+  font-size: 15px !important;
+  text-align: center !important;
+}
+
+.settings-popover.is-image-compress .standard-image-option-group {
+  min-width: 0 !important;
+  display: grid !important;
+  gap: 6px !important;
+}
+
+.settings-popover.is-image-compress .standard-image-option-group.is-unit {
+  position: absolute !important;
+  left: 50% !important;
+  top: 44px !important;
+  transform: translateX(-50%) !important;
+  z-index: 3 !important;
+  width: 132px !important;
+  grid-template-columns: 1fr 1fr !important;
+}
+
+.settings-popover.is-image-compress .standard-image-option-group.is-output {
+  grid-template-columns: 1fr 1fr !important;
+}
+
+.settings-popover.is-image-compress .standard-image-option-group button {
+  width: 100% !important;
+  min-height: 30px !important;
+  border: 1px solid rgba(255, 255, 255, 0.105) !important;
+  border-radius: 11px !important;
+  color: rgba(247, 244, 255, 0.8) !important;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.035)),
+    rgba(42, 44, 56, 0.76) !important;
+  font-size: 13px !important;
+  font-weight: 900 !important;
+  letter-spacing: 0 !important;
+  display: grid !important;
+  place-items: center !important;
+}
+
+.settings-popover.is-image-compress .standard-image-option-group button:hover,
+.settings-popover.is-image-compress .standard-image-option-group button:focus-visible {
+  color: #ffffff !important;
+  border-color: rgba(224, 255, 210, 0.22) !important;
+  outline: 0 !important;
+}
+
+.settings-popover.is-image-compress .standard-image-option-group button.is-active {
+  color: #141622 !important;
+  border-color: rgba(224, 255, 210, 0.56) !important;
+  background: linear-gradient(115deg, #fff3ad 0%, #a1ffd9 100%) !important;
+}
+
+.settings-popover.is-image-compress .standard-image-option-group.is-unit button {
+  min-height: 24px !important;
+  font-size: 12px !important;
+}
+
+.file-list-item,
+.file-table-row,
+.file-table-row:nth-child(even),
+html[data-theme="light"] .file-table-row,
+html[data-theme="light"] .file-table-row:nth-child(even) {
+  border-color: rgba(255, 255, 255, 0.105) !important;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.105), rgba(255, 255, 255, 0.036)),
+    rgba(58, 60, 74, 0.82) !important;
+}
+
+.file-list-item:hover,
+.file-table-row:hover,
+html[data-theme="light"] .file-table-row:hover {
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.052)),
+    rgba(64, 66, 82, 0.9) !important;
+}
+
+.drop-center.is-empty-workspace {
+  width: min(260px, calc(100vw - 260px), calc(100vh - 300px)) !important;
+  min-width: 176px;
+  min-height: 0 !important;
+  aspect-ratio: 1 / 1;
+  align-self: center;
+  justify-self: center;
+  grid-template-columns: 1fr !important;
+  place-items: center !important;
+  padding: 0 !important;
+  text-align: center;
+}
+
+.drop-center.is-empty-workspace .drop-icon {
+  width: 92px !important;
+  height: 92px !important;
+  border-radius: 26px !important;
+}
+
+.drop-center.is-empty-workspace .drop-icon svg {
+  width: 46px !important;
+  height: 46px !important;
+}
+
+* {
+  scrollbar-color: rgba(154, 247, 212, 0.92) rgba(35, 37, 50, 0.72) !important;
+  scrollbar-width: thin !important;
+}
+
+*::-webkit-scrollbar,
+.minimal-option-group.is-convert-kind::-webkit-scrollbar,
+.minimal-option-group.is-convert-output::-webkit-scrollbar,
+.minimal-archive-file-list::-webkit-scrollbar,
+.minimal-uninstall-residual-list::-webkit-scrollbar,
+.archive-password-list::-webkit-scrollbar,
+.app-settings-content::-webkit-scrollbar,
+.uninstall-grid::-webkit-scrollbar {
+  width: 10px !important;
+  height: 10px !important;
+  background: transparent !important;
+}
+
+*::-webkit-scrollbar-track,
+*::-webkit-scrollbar-track-piece,
+.minimal-option-group.is-convert-kind::-webkit-scrollbar-track,
+.minimal-option-group.is-convert-output::-webkit-scrollbar-track,
+.minimal-archive-file-list::-webkit-scrollbar-track,
+.minimal-uninstall-residual-list::-webkit-scrollbar-track,
+.archive-password-list::-webkit-scrollbar-track,
+.app-settings-content::-webkit-scrollbar-track,
+.uninstall-grid::-webkit-scrollbar-track {
+  margin: 0 !important;
+  border: 1px solid rgba(255, 255, 255, 0.055) !important;
+  border-radius: 999px !important;
+  background: rgba(35, 37, 50, 0.72) !important;
+  box-shadow: none !important;
+}
+
+*::-webkit-scrollbar-thumb,
+.minimal-option-group.is-convert-kind::-webkit-scrollbar-thumb,
+.minimal-option-group.is-convert-output::-webkit-scrollbar-thumb,
+.minimal-archive-file-list::-webkit-scrollbar-thumb,
+.minimal-uninstall-residual-list::-webkit-scrollbar-thumb,
+.archive-password-list::-webkit-scrollbar-thumb,
+.app-settings-content::-webkit-scrollbar-thumb,
+.uninstall-grid::-webkit-scrollbar-thumb {
+  min-height: 42px !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background:
+    linear-gradient(180deg, #ffd36a 0%, #9af7d4 48%, #cdb6ff 100%) !important;
+  background-clip: border-box !important;
+  box-shadow: none !important;
+}
+
+*::-webkit-scrollbar-thumb:hover,
+.minimal-option-group.is-convert-kind::-webkit-scrollbar-thumb:hover,
+.minimal-option-group.is-convert-output::-webkit-scrollbar-thumb:hover,
+.minimal-archive-file-list::-webkit-scrollbar-thumb:hover,
+.minimal-uninstall-residual-list::-webkit-scrollbar-thumb:hover,
+.archive-password-list::-webkit-scrollbar-thumb:hover,
+.app-settings-content::-webkit-scrollbar-thumb:hover,
+.uninstall-grid::-webkit-scrollbar-thumb:hover {
+  background:
+    linear-gradient(180deg, #ffe28a 0%, #b3ffe8 48%, #ddcaff 100%) !important;
+}
+
+*::-webkit-scrollbar-button,
+*::-webkit-scrollbar-button:single-button,
+*::-webkit-scrollbar-button:double-button,
+*::-webkit-scrollbar-button:vertical:start,
+*::-webkit-scrollbar-button:vertical:end,
+*::-webkit-scrollbar-button:vertical:decrement,
+*::-webkit-scrollbar-button:vertical:increment,
+*::-webkit-scrollbar-button:horizontal:start,
+*::-webkit-scrollbar-button:horizontal:end,
+*::-webkit-scrollbar-button:horizontal:decrement,
+*::-webkit-scrollbar-button:horizontal:increment,
+.minimal-option-group.is-convert-kind::-webkit-scrollbar-button,
+.minimal-option-group.is-convert-output::-webkit-scrollbar-button,
+.minimal-archive-file-list::-webkit-scrollbar-button,
+.minimal-uninstall-residual-list::-webkit-scrollbar-button,
+.archive-password-list::-webkit-scrollbar-button,
+.app-settings-content::-webkit-scrollbar-button,
+.uninstall-grid::-webkit-scrollbar-button {
+  width: 0 !important;
+  height: 0 !important;
+  display: none !important;
+  background: transparent !important;
+}
+
+.custom-scrollbar,
+.file-table-scrollbar,
+.minimal-scrollbar,
+.minimal-residual-scrollbar {
+  width: 10px !important;
+  border: 1px solid rgba(255, 255, 255, 0.055) !important;
+  border-radius: 999px !important;
+  background: rgba(35, 37, 50, 0.72) !important;
+  box-shadow: none !important;
+}
+
+.custom-scrollbar {
+  right: 14px !important;
+}
+
+.file-table-scrollbar {
+  right: 3px !important;
+}
+
+.custom-scrollbar-thumb,
+.file-table-scrollbar-thumb,
+.minimal-scrollbar span,
+.minimal-residual-scrollbar-thumb {
+  left: 0 !important;
+  right: auto !important;
+  width: 8px !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background:
+    linear-gradient(180deg, #ffd36a 0%, #9af7d4 48%, #cdb6ff 100%) !important;
+  box-shadow: none !important;
+}
+
+/* Layout tightening: remove outer workbench frame and pull controls inward */
+#root,
+.app-shell,
+.has-files,
+.import-zone {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+
+.import-zone {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.has-files {
+  width: min(520px, calc(100vw - 92px), calc(100vh - 92px)) !important;
+  padding-top: 34px !important;
+  padding-bottom: 12px !important;
+}
+
+.top-line {
+  width: min(430px, 100%) !important;
+  min-height: 58px !important;
+  margin: 0 auto !important;
+  padding: 10px 0 0 !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+
+.top-export-panel {
+  width: min(290px, calc(100% - 138px)) !important;
+  height: 50px !important;
+  min-height: 50px !important;
+  padding: 0 9px 0 12px !important;
+  border-radius: 16px !important;
+}
+
+.top-export-panel .export-button {
+  min-height: 34px !important;
+  padding: 0 11px !important;
+  border-radius: 12px !important;
+}
+
+.clear-import-button {
+  width: 128px !important;
+  min-height: 50px !important;
+  height: 50px !important;
+  border-radius: 16px !important;
+  padding: 0 12px !important;
+}
+
+.drop-center.is-empty-workspace {
+  width: min(184px, calc(100vw - 360px), calc(100vh - 360px)) !important;
+  min-width: 156px !important;
+  border-radius: 22px !important;
+}
+
+.drop-center.is-empty-workspace .drop-icon {
+  width: 72px !important;
+  height: 72px !important;
+  border-radius: 22px !important;
+}
+
+.drop-center.is-empty-workspace .drop-icon svg {
+  width: 36px !important;
+  height: 36px !important;
+}
+
+.feature-tabs.import-quick-panel {
+  width: min(430px, 100%) !important;
+  min-height: 52px !important;
+  margin: 0 auto 10px !important;
+  padding: 6px !important;
+}
+
+.feature-tabs.import-quick-panel .feature-tab {
+  height: 40px !important;
+  border-radius: 14px !important;
+  gap: 5px !important;
+}
+
+/* Top chrome clearance: keep workbench away from settings/window buttons */
+.has-files {
+  padding-top: 82px !important;
+}
+
+.top-line {
+  padding-top: 0 !important;
+}
+
+.import-zone {
+  grid-template-rows: auto minmax(0, 1fr) auto auto !important;
+}
+
+.drop-center {
+  align-self: center !important;
+}
+
+/* Settings modal polish: centered frosted glass without side shadow bands */
+.app-settings-backdrop.clear-confirm-backdrop {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 240 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  display: grid !important;
+  place-items: center !important;
+  padding: 34px !important;
+  overflow: hidden !important;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(205, 181, 255, 0.14), transparent 42%),
+    rgba(22, 24, 34, 0.18) !important;
+  backdrop-filter: blur(24px) saturate(142%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(142%) !important;
+}
+
+.app-settings-backdrop.clear-confirm-backdrop::before,
+.app-settings-backdrop.clear-confirm-backdrop::after {
+  content: none !important;
+  display: none !important;
+}
+
+.app-settings-card {
+  justify-self: center !important;
+  align-self: center !important;
+  width: min(620px, calc(100vw - 120px)) !important;
+  height: min(520px, calc(100vh - 116px)) !important;
+  max-width: calc(100vw - 120px) !important;
+  max-height: calc(100vh - 116px) !important;
+  margin: 0 !important;
+  border: 1px solid rgba(205, 181, 255, 0.34) !important;
+  border-radius: 24px !important;
+  padding: 16px !important;
+  background:
+    radial-gradient(circle at 50% 18%, rgba(205, 181, 255, 0.13), transparent 36%),
+    linear-gradient(145deg, rgba(92, 94, 112, 0.68), rgba(54, 56, 72, 0.58)),
+    rgba(50, 52, 68, 0.66) !important;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.065),
+    0 0 26px rgba(205, 181, 255, 0.24),
+    0 0 62px rgba(154, 247, 212, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 0 34px rgba(255, 255, 255, 0.03) !important;
+  backdrop-filter: blur(28px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(150%) !important;
+}
+
+.app-settings-card::before {
+  inset: 0 !important;
+  border-radius: inherit !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(205, 181, 255, 0.16),
+    inset 0 -1px 0 rgba(154, 247, 212, 0.08) !important;
+}
+
+.app-settings-head {
+  min-height: 48px !important;
+  padding: 2px 4px 4px !important;
+}
+
+.app-settings-body {
+  grid-template-columns: 132px minmax(0, 1fr) !important;
+  gap: 16px !important;
+}
+
+.app-settings-menu-button,
+.app-settings-section,
+.app-settings-toggle,
+.app-about-hero,
+.app-update-result {
+  border: 1px solid rgba(255, 255, 255, 0.105) !important;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.035)),
+    rgba(68, 70, 88, 0.46) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.085) !important;
+  backdrop-filter: blur(16px) saturate(132%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(132%) !important;
+}
+
+.app-settings-menu-button.is-active {
+  border-color: rgba(154, 247, 212, 0.22) !important;
+  background:
+    linear-gradient(135deg, rgba(255, 240, 165, 0.22), rgba(154, 247, 212, 0.18)),
+    rgba(74, 84, 88, 0.62) !important;
+}
+
+/* Unified bitmap background and corrected centered settings dialog */
+html,
+body,
+#root {
+  background:
+    #20222c
+    url("./assets/app-background.png")
+    center center / cover
+    no-repeat !important;
+}
+
+.app-shell,
+.has-files,
+.import-zone,
+.app-shell.is-empty,
+.app-shell.is-empty .empty-import-stage {
+  background: transparent !important;
+}
+
+.app-settings-backdrop.clear-confirm-backdrop {
+  background: rgba(21, 23, 34, 0.26) !important;
+  backdrop-filter: blur(28px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(150%) !important;
+}
+
+.app-settings-card {
+  position: fixed !important;
+  left: 50% !important;
+  top: 50% !important;
+  width: min(600px, calc(100vw - 168px)) !important;
+  height: min(520px, calc(100vh - 148px)) !important;
+  max-width: calc(100vw - 168px) !important;
+  max-height: calc(100vh - 148px) !important;
+  transform: translate(-50%, -50%) !important;
+  animation: none !important;
+  overflow: hidden !important;
+  border-color: rgba(205, 181, 255, 0.42) !important;
+  background:
+    linear-gradient(145deg, rgba(96, 98, 118, 0.72), rgba(49, 51, 68, 0.62)),
+    rgba(48, 50, 66, 0.66) !important;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 0 24px rgba(205, 181, 255, 0.34),
+    0 0 48px rgba(154, 247, 212, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+  backdrop-filter: blur(30px) saturate(152%) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(152%) !important;
+}
+
+.app-settings-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 0 1px rgba(205, 181, 255, 0.18),
+    inset 0 0 28px rgba(255, 255, 255, 0.035);
+}
+
+.app-settings-head,
+.app-settings-body {
+  position: relative;
+  z-index: 4;
+}
+
+.app-settings-body {
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+
+.app-settings-content {
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  padding-right: 12px !important;
+}
+
+/* Full-screen settings page: 1/5 navigation, 4/5 content, no edge glow */
+.app-settings-backdrop.clear-confirm-backdrop {
+  padding: 0 !important;
+  background: rgba(21, 23, 34, 0.18) !important;
+}
+
+.app-settings-card {
+  position: fixed !important;
+  inset: 0 !important;
+  left: 0 !important;
+  top: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  max-width: none !important;
+  max-height: none !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  transform: none !important;
+  border: 0 !important;
+  border-radius: var(--app-window-radius) !important;
+  padding: 82px 72px 52px !important;
+  display: grid !important;
+  grid-template-columns: minmax(150px, 20%) minmax(0, 80%) !important;
+  grid-template-rows: auto minmax(0, 1fr) !important;
+  column-gap: 22px !important;
+  row-gap: 22px !important;
+  background:
+    linear-gradient(145deg, rgba(96, 98, 118, 0.5), rgba(42, 44, 58, 0.38)),
+    rgba(39, 41, 55, 0.48) !important;
+  box-shadow: none !important;
+  backdrop-filter: blur(30px) saturate(148%) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(148%) !important;
+}
+
+.app-settings-card::before,
+.app-settings-card::after {
+  content: none !important;
+  display: none !important;
+}
+
+.app-settings-head {
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+  min-height: 54px !important;
+  padding: 0 !important;
+  align-self: start !important;
+}
+
+.app-settings-head div {
+  font-size: 22px !important;
+}
+
+.app-settings-head .settings-close {
+  position: fixed !important;
+  top: 84px !important;
+  right: 74px !important;
+  z-index: 8 !important;
+  width: 42px !important;
+  height: 42px !important;
+  border-radius: 15px !important;
+}
+
+.app-settings-body {
+  display: contents !important;
+}
+
+.app-settings-menu {
+  grid-column: 1 !important;
+  grid-row: 2 !important;
+  align-content: start !important;
+  gap: 12px !important;
+  min-height: 0 !important;
+}
+
+.app-settings-menu-button {
+  min-height: 58px !important;
+  border-radius: 12px !important;
+  padding: 0 16px !important;
+  font-size: 14px !important;
+}
+
+.app-settings-content {
+  grid-column: 2 !important;
+  grid-row: 1 / span 2 !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  padding: 0 14px 0 0 !important;
+  align-content: start !important;
+}
+
+/* Final settings correction: opaque full-screen page with unified rounded window */
+html,
+body {
+  background: transparent !important;
+}
+
+#root {
+  border-radius: var(--app-window-radius) !important;
+  clip-path: inset(0 round var(--app-window-radius)) !important;
+  overflow: hidden !important;
+  background:
+    #20222c
+    url("./assets/app-background.png")
+    center center / cover
+    no-repeat !important;
+}
+
+.app-settings-backdrop.clear-confirm-backdrop {
+  border-radius: var(--app-window-radius) !important;
+  clip-path: inset(0 round var(--app-window-radius)) !important;
+  background:
+    linear-gradient(145deg, rgba(42, 44, 58, 0.97), rgba(33, 35, 48, 0.97)),
+    url("./assets/app-background.png")
+    center center / cover
+    no-repeat !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.app-settings-card {
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  border-radius: var(--app-window-radius) !important;
+  padding: 78px 34px 42px 28px !important;
+  grid-template-columns: minmax(168px, 20%) minmax(0, 1fr) !important;
+  grid-template-rows: auto minmax(0, 1fr) !important;
+  column-gap: 26px !important;
+  row-gap: 18px !important;
+  background:
+    linear-gradient(145deg, rgba(67, 69, 88, 0.94), rgba(38, 40, 54, 0.94)),
+    url("./assets/app-background.png")
+    center center / cover
+    no-repeat !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.app-settings-card::before,
+.app-settings-card::after {
+  content: none !important;
+  display: none !important;
+}
+
+.app-settings-head {
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+  padding: 0 !important;
+}
+
+.app-settings-head .settings-close {
+  position: fixed !important;
+  top: 76px !important;
+  right: 34px !important;
+  width: 42px !important;
+  height: 42px !important;
+  border-radius: 14px !important;
+  z-index: 20 !important;
+}
+
+.app-settings-body {
+  display: contents !important;
+}
+
+.app-settings-menu {
+  grid-column: 1 !important;
+  grid-row: 2 !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  justify-self: stretch !important;
+  align-self: start !important;
+}
+
+.app-settings-content {
+  grid-column: 2 !important;
+  grid-row: 1 / span 2 !important;
+  width: 100% !important;
+  height: 100% !important;
+  padding: 0 52px 0 0 !important;
+  justify-self: stretch !important;
+}
+
+.app-settings-content > * {
+  width: 100%;
+}
+
+/* Settings alignment: title top-left, close top-right, menu/content same top line */
+.app-settings-card {
+  padding: 32px 28px 42px 28px !important;
+  grid-template-columns: minmax(168px, 20%) minmax(0, 1fr) !important;
+  grid-template-rows: 84px minmax(0, 1fr) !important;
+  column-gap: 26px !important;
+  row-gap: 0 !important;
+}
+
+.app-settings-head {
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+  align-self: start !important;
+  min-height: 58px !important;
+  padding-top: 12px !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+.app-settings-head div {
+  font-size: 24px !important;
+}
+
+.app-settings-head .settings-close {
+  top: 32px !important;
+  right: 28px !important;
+}
+
+.app-settings-menu {
+  grid-column: 1 !important;
+  grid-row: 2 !important;
+  align-self: start !important;
+}
+
+.app-settings-content {
+  grid-column: 2 !important;
+  grid-row: 2 !important;
+  align-self: start !important;
+  height: 100% !important;
+  padding: 0 56px 0 0 !important;
+}
+
+/* Minimal icon: restore the original 1:1 square magic-box canvas. */
+.minimal-box-button,
+.minimal-shell.has-panel .minimal-box-button {
+  flex-basis: 88px !important;
+  width: 88px !important;
+  height: 88px !important;
+}
+
+.pandora-box.is-compact,
+.minimal-shell.has-panel .pandora-box.is-compact {
+  width: 88px !important;
+  height: 88px !important;
+  transform: translate(-50%, -50%) !important;
+}
+
+.pandora-box.is-compact .box-aura,
+.minimal-shell.has-panel .pandora-box.is-compact .box-aura {
+  top: 22px !important;
+  width: 76px !important;
+  height: 50px !important;
+  filter: blur(8px) !important;
+}
+
+.pandora-box.is-compact .box-lid,
+.minimal-shell.has-panel .pandora-box.is-compact .box-lid {
+  top: 14px !important;
+  width: 76px !important;
+  height: 24px !important;
+  border-radius: 14px 14px 8px 8px !important;
+  transform: translateX(-50%) rotate(-8deg) !important;
+}
+
+.pandora-box.is-compact.is-closed .box-lid,
+.minimal-shell.has-panel .pandora-box.is-compact.is-closed .box-lid {
+  top: 24px !important;
+  transform: translateX(-50%) rotate(0deg) !important;
+}
+
+.pandora-box.is-compact .box-mouth,
+.minimal-shell.has-panel .pandora-box.is-compact .box-mouth {
+  top: 37px !important;
+  width: 78px !important;
+  height: 15px !important;
+}
+
+.pandora-box.is-compact .box-body,
+.minimal-shell.has-panel .pandora-box.is-compact .box-body {
+  top: 42px !important;
+  width: 78px !important;
+  height: 35px !important;
+  border-radius: 8px 8px 18px 18px !important;
+}
+
+.pandora-box.is-compact .box-gem,
+.minimal-shell.has-panel .pandora-box.is-compact .box-gem {
+  top: 51px !important;
+  width: 17px !important;
+  height: 17px !important;
+}
+
+.pandora-box.is-compact .box-ray,
+.minimal-shell.has-panel .pandora-box.is-compact .box-ray {
+  top: 22px !important;
+  width: 2px !important;
+  height: 36px !important;
+}
+
+.pandora-box.is-compact .ray-two,
+.minimal-shell.has-panel .pandora-box.is-compact .ray-two {
+  height: 43px !important;
+}
+
+/* Minimal mode should be visually clean: no window/panel backdrop, only icon and buttons. */
+html:has(.minimal-shell),
+body:has(.minimal-shell),
+#root:has(.minimal-shell),
+html[data-theme="light"] #root:has(.minimal-shell) {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+#root:has(.minimal-shell) {
+  border-radius: 0 !important;
+  clip-path: none !important;
+}
+
+.minimal-shell,
+.minimal-drop-target {
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.minimal-action-panel:not(.minimal-tool-panel),
+.minimal-context-menu {
+  border: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.minimal-action-panel:not(.minimal-tool-panel)::before,
+.minimal-context-menu::before,
+.minimal-context-menu::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* Imported minimal mode: keep the right action area readable while the standalone icon stays clean. */
+.minimal-action-panel:not(.minimal-tool-panel) {
+  border: 1px solid rgba(210, 194, 255, 0.22) !important;
+  border-radius: 20px !important;
+  padding: 12px !important;
+  overflow: hidden !important;
+  background:
+    linear-gradient(145deg, #5b5d70 0%, #434657 46%, #303241 100%),
+    #343746 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.18) !important;
+  backdrop-filter: blur(42px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(42px) saturate(150%) !important;
+}
+
+.minimal-action-panel:not(.minimal-tool-panel)::before {
+  content: none !important;
+  display: none !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: -1 !important;
+  background: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.minimal-context-menu {
+  border: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.minimal-image-card {
+  padding-top: 5px !important;
+}
+
+.minimal-image-card > span {
+  height: 16px !important;
+  line-height: 16px !important;
+  display: block !important;
+  overflow: visible !important;
+}
+
+/* Compact the minimal image tool so the last row is fully visible. */
+.minimal-tool-panel:has(.minimal-image-panel) {
+  grid-template-rows: 24px minmax(0, 1fr) 30px !important;
+  gap: 5px !important;
+  padding-top: 10px !important;
+}
+
+.minimal-tool-panel:has(.minimal-image-panel) .minimal-tool-body {
+  gap: 4px !important;
+  align-content: start !important;
+}
+
+.minimal-tool-panel:has(.minimal-image-panel) .minimal-image-panel {
+  gap: 5px !important;
+  transform: none !important;
+}
+
+.minimal-tool-panel:has(.minimal-image-panel) .minimal-image-card {
+  padding: 5px 6px 5px !important;
+  gap: 3px !important;
+  border-radius: 11px !important;
+}
+
+.minimal-tool-panel:has(.minimal-image-panel) .minimal-image-number {
+  height: 22px !important;
+}
+
+.minimal-tool-panel:has(.minimal-image-panel) .minimal-option-group.is-image-unit button,
+.minimal-tool-panel:has(.minimal-image-panel) .minimal-option-group.is-image-output button {
+  height: 22px !important;
+}
+
+.minimal-tool-panel:has(.minimal-image-panel) .minimal-tool-run {
+  height: 30px !important;
+}
+
+/* Minimal icon: no external glow/shadow around the standalone box. */
+.minimal-box-button,
+.minimal-box-button:hover,
+.minimal-box-button.is-open,
+.minimal-shell.is-dragging .minimal-box-button,
+.minimal-shell.is-file-dragging .minimal-box-button {
+  filter: none !important;
+  box-shadow: none !important;
+}
+
+.pandora-box.is-compact,
+.pandora-box.is-compact *,
+.minimal-shell.has-panel .pandora-box.is-compact,
+.minimal-shell.has-panel .pandora-box.is-compact * {
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+.pandora-box.is-compact .box-aura,
+.minimal-shell.has-panel .pandora-box.is-compact .box-aura {
+  display: none !important;
+  opacity: 0 !important;
+  filter: none !important;
+}
+
+/* Minimal surfaces: opaque glass look without see-through backgrounds. */
+.minimal-tool-panel,
+.minimal-context-item,
+.minimal-action-button,
+.minimal-settings-button,
+.minimal-image-card,
+.minimal-image-number,
+.minimal-option-group button,
+.minimal-archive-mode-switch,
+.minimal-password-field,
+.minimal-archive-files,
+.minimal-uninstall-card,
+.minimal-uninstall-residual-card,
+.minimal-tool-note,
+.minimal-clear-import-button {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.minimal-tool-panel {
+  background:
+    linear-gradient(145deg, #5d6073 0%, #454858 48%, #303241 100%),
+    #353746 !important;
+}
+
+.minimal-context-item,
+.minimal-action-button {
+  background:
+    linear-gradient(145deg, #66697a 0%, #535667 100%),
+    #555868 !important;
+}
+
+.minimal-image-card,
+.minimal-archive-files,
+.minimal-uninstall-residual-card,
+.minimal-tool-note,
+.minimal-uninstall-card {
+  background:
+    linear-gradient(145deg, #626577 0%, #4d5061 100%),
+    #505364 !important;
+}
+
+.minimal-image-number,
+.minimal-option-group button,
+.minimal-archive-mode-switch,
+.minimal-password-field {
+  background:
+    linear-gradient(145deg, #464959 0%, #383b4a 100%),
+    #3b3e4d !important;
+}
+
+.minimal-option-group button.is-active,
+.minimal-archive-mode-switch button.is-active,
+.minimal-settings-button,
+.minimal-tool-run {
+  background:
+    linear-gradient(135deg, #fff0a5 0%, #dff6aa 45%, #9bffed 100%),
+    #dff6aa !important;
+}
+
+/* Disabled actions should be inactive but still readable. */
+.minimal-tool-run:disabled,
+.settings-run:disabled,
+.primary-button:disabled,
+.danger-button:disabled,
+.minimal-action-button:disabled,
+.clear-confirm-primary:disabled,
+.clear-confirm-secondary:disabled {
+  opacity: 1 !important;
+  cursor: not-allowed !important;
+}
+
+.minimal-tool-run:disabled,
+.settings-run:disabled {
+  color: #d9d5e8 !important;
+  background:
+    linear-gradient(145deg, #575a6b 0%, #454858 100%),
+    #4a4d5e !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: none !important;
+}
+
+.minimal-tool-run:disabled svg,
+.settings-run:disabled svg,
+.minimal-tool-run:disabled span,
+.settings-run:disabled span {
+  color: #d9d5e8 !important;
+  opacity: 1 !important;
+}
+
+.primary-button:disabled,
+.danger-button:disabled,
+.minimal-action-button:disabled,
+.clear-confirm-primary:disabled,
+.clear-confirm-secondary:disabled {
+  color: rgba(244, 241, 255, 0.78) !important;
+}
+
+/* Final lock: settings must fill the whole 1:1 app window. */
+.app-settings-backdrop.clear-confirm-backdrop {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  min-width: 100vw !important;
+  min-height: 100vh !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: block !important;
+  overflow: hidden !important;
+  border-radius: var(--app-window-radius) !important;
+  clip-path: inset(0 round var(--app-window-radius)) !important;
+  background:
+    linear-gradient(145deg, #434657 0%, #303241 48%, #252735 100%),
+    #303241 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.app-settings-card {
+  position: fixed !important;
+  inset: 0 !important;
+  left: 0 !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  min-width: 100vw !important;
+  min-height: 100vh !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  transform: none !important;
+  border: 0 !important;
+  border-radius: var(--app-window-radius) !important;
+  padding: 32px 28px 42px 28px !important;
+  display: grid !important;
+  grid-template-columns: minmax(168px, 20%) minmax(0, 1fr) !important;
+  grid-template-rows: 84px minmax(0, 1fr) !important;
+  column-gap: 26px !important;
+  row-gap: 0 !important;
+  overflow: hidden !important;
+  background:
+    linear-gradient(145deg, #55586a 0%, #3f4253 45%, #2e3040 100%),
+    #373a4b !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.app-settings-card::before,
+.app-settings-card::after {
+  content: none !important;
+  display: none !important;
+}
+
+.app-settings-head {
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+  align-self: start !important;
+  min-height: 58px !important;
+  padding: 12px 0 0 0 !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+.app-settings-head .settings-close {
+  position: fixed !important;
+  top: 32px !important;
+  right: 28px !important;
+  width: 42px !important;
+  height: 42px !important;
+  border-radius: 14px !important;
+  z-index: 20 !important;
+}
+
+.app-settings-body {
+  display: contents !important;
+}
+
+.app-settings-menu {
+  grid-column: 1 !important;
+  grid-row: 2 !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  align-self: start !important;
+  justify-self: stretch !important;
+}
+
+.app-settings-content {
+  grid-column: 2 !important;
+  grid-row: 2 !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: none !important;
+  max-height: none !important;
+  padding: 0 56px 0 0 !important;
+  align-self: start !important;
+  justify-self: stretch !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+
+/* Settings final layout fixes: theme description grouping. */
+.theme-settings-section {
+  grid-template-columns: 1fr !important;
+  align-items: start !important;
+  gap: 14px !important;
+}
+
+.theme-settings-section .app-settings-section-copy {
+  width: 100% !important;
+  max-width: none !important;
+}
+
+.theme-settings-section .app-settings-section-copy span,
+.theme-settings-section .app-settings-section-copy strong,
+.theme-settings-section .app-settings-section-copy small {
+  overflow: visible !important;
+  text-overflow: clip !important;
+  white-space: normal !important;
+}
+
+.theme-settings-section .app-settings-section-copy span {
+  font-size: 12px !important;
+  line-height: 1.35 !important;
+}
+
+.theme-settings-section .app-settings-section-copy strong {
+  font-size: 16px !important;
+  line-height: 1.35 !important;
+}
+
+.theme-settings-section .app-settings-section-copy small {
+  font-size: 12px !important;
+  line-height: 1.45 !important;
+}
+
+.theme-preset-list {
+  width: auto !important;
+  justify-self: start !important;
+  align-self: start !important;
+  grid-template-columns: repeat(2, minmax(124px, max-content)) !important;
+}
+
+/* Minimal mode toast: anchor to the mini panel instead of the viewport. */
+.minimal-panel-stack {
+  --mini-toast-gap: 8px;
+  --mini-toast-height: 80px;
+  --mini-panel-height: 174px;
+  position: relative;
+  flex: 0 1 min(238px, calc(100vw - 108px));
+  width: min(238px, calc(100vw - 108px));
+  max-width: calc(100vw - 108px);
+  height: calc(100vh - 16px);
+  max-height: calc(100vh - 16px);
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  overflow: visible;
+}
+
+.minimal-panel-stack > .minimal-action-panel {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+}
+
+.minimal-panel-stack.has-mini-toast > .minimal-action-panel {
+  height: var(--mini-panel-height) !important;
+  max-height: var(--mini-panel-height) !important;
+}
+
+.minimal-panel-stack .toast-viewport.is-mini-bottom.is-anchor-mini-panel {
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  top: auto !important;
+  bottom: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  transform: none !important;
+  gap: 0 !important;
+  z-index: 220;
+  pointer-events: none;
+}
+
+.minimal-panel-stack .toast-viewport.is-mini-bottom.is-anchor-mini-panel .toast-card {
+  width: 100% !important;
+  min-height: 72px !important;
+  max-height: 88px !important;
+  border-radius: 18px !important;
+  padding: 10px 10px 10px 12px !important;
+  grid-template-columns: 34px minmax(0, 1fr) 28px !important;
+  gap: 9px !important;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.17), rgba(255, 255, 255, 0.055)),
+    rgba(50, 52, 66, 0.9) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 10px 26px rgba(0, 0, 0, 0.24) !important;
+  backdrop-filter: blur(22px) saturate(132%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(132%) !important;
+  animation: minimalToastIn 220ms cubic-bezier(0.2, 0.8, 0.2, 1) both !important;
+}
+
+.minimal-panel-stack .toast-viewport.is-mini-bottom.is-anchor-mini-panel .toast-card.is-exiting {
+  animation: minimalToastOut 210ms cubic-bezier(0.4, 0, 0.2, 1) both !important;
+}
+
+.minimal-panel-stack .toast-viewport.is-mini-bottom.is-anchor-mini-panel .toast-icon {
+  width: 30px !important;
+  height: 30px !important;
+  border-radius: 10px !important;
+}
+
+.minimal-panel-stack .toast-viewport.is-mini-bottom.is-anchor-mini-panel .toast-copy {
+  gap: 2px !important;
+}
+
+.minimal-panel-stack .toast-viewport.is-mini-bottom.is-anchor-mini-panel .toast-copy strong {
+  font-size: 12px !important;
+  line-height: 1.25 !important;
+}
+
+.minimal-panel-stack .toast-viewport.is-mini-bottom.is-anchor-mini-panel .toast-copy span {
+  font-size: 11px !important;
+  line-height: 1.25 !important;
+}
+
+.minimal-panel-stack .toast-viewport.is-mini-bottom.is-anchor-mini-panel .toast-close {
+  width: 26px !important;
+  height: 26px !important;
+  border-radius: 9px !important;
+}
+
+@media (max-height: 360px) {
+  .minimal-panel-stack {
+    --mini-toast-gap: 6px;
+    --mini-toast-height: 72px;
+  }
+
+  .minimal-panel-stack .toast-viewport.is-mini-bottom.is-anchor-mini-panel .toast-card {
+    min-height: 72px !important;
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+  }
+}
+
+@keyframes minimalToastIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes minimalToastOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+/* Final scrollbar policy: hide native Windows scrollbars and keep only app-drawn round bars. */
+* {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+*::-webkit-scrollbar,
+*::-webkit-scrollbar-track,
+*::-webkit-scrollbar-track-piece,
+*::-webkit-scrollbar-thumb,
+*::-webkit-scrollbar-button,
+*::-webkit-scrollbar-button:single-button,
+*::-webkit-scrollbar-button:double-button,
+*::-webkit-scrollbar-button:vertical:start,
+*::-webkit-scrollbar-button:vertical:end,
+*::-webkit-scrollbar-button:vertical:decrement,
+*::-webkit-scrollbar-button:vertical:increment,
+*::-webkit-scrollbar-button:horizontal:start,
+*::-webkit-scrollbar-button:horizontal:end,
+*::-webkit-scrollbar-button:horizontal:decrement,
+*::-webkit-scrollbar-button:horizontal:increment,
+*::-webkit-scrollbar-corner {
+  width: 0 !important;
+  min-width: 0 !important;
+  max-width: 0 !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  max-height: 0 !important;
+  display: none !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  border: 0 !important;
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+.custom-scrollbar,
+.file-table-scrollbar,
+.minimal-scrollbar,
+.minimal-residual-scrollbar {
+  display: block !important;
+}
+
+/* Minimal icon final shape: clean 1:1 magic-box art, without changing drag logic. */
+.minimal-box-button,
+.minimal-shell.has-panel .minimal-box-button {
+  width: 88px !important;
+  height: 88px !important;
+  flex: 0 0 88px !important;
+  border-radius: 0 !important;
+  overflow: visible !important;
+  background: transparent !important;
+}
+
+.minimal-box-button::before,
+.minimal-shell.has-panel .minimal-box-button::before {
+  content: none !important;
+  display: none !important;
+}
+
+.minimal-box-button .pandora-box.is-compact,
+.minimal-shell.has-panel .minimal-box-button .pandora-box.is-compact {
+  width: 88px !important;
+  height: 88px !important;
+  z-index: 1;
+}
+
+.minimal-box-button .pandora-box.is-compact .box-lid,
+.minimal-shell.has-panel .minimal-box-button .pandora-box.is-compact .box-lid {
+  top: 13px !important;
+  width: 70px !important;
+  height: 26px !important;
+  border: 1px solid #bca4f0 !important;
+  border-radius: 15px 15px 8px 8px !important;
+  background:
+    linear-gradient(135deg, #f3e8b0 0%, #9d6df2 28%, #6936c5 58%, #321a75 100%),
+    #5b2ab0 !important;
+  transform: translateX(-50%) rotate(-8deg) !important;
+}
+
+.minimal-box-button .pandora-box.is-compact.is-closed .box-lid,
+.minimal-shell.has-panel .minimal-box-button .pandora-box.is-compact.is-closed .box-lid {
+  top: 17px !important;
+  transform: translateX(-50%) rotate(0deg) !important;
+}
+
+.minimal-box-button .pandora-box.is-compact .box-mouth,
+.minimal-shell.has-panel .minimal-box-button .pandora-box.is-compact .box-mouth {
+  top: 35px !important;
+  width: 72px !important;
+  height: 14px !important;
+  background:
+    radial-gradient(ellipse at center, #fff8bf 0%, #bb7aff 38%, #4b229d 72%, #26135c 100%) !important;
+}
+
+.minimal-box-button .pandora-box.is-compact .box-body,
+.minimal-shell.has-panel .minimal-box-button .pandora-box.is-compact .box-body {
+  top: 41px !important;
+  width: 72px !important;
+  height: 40px !important;
+  border: 1px solid #8d78d3 !important;
+  border-radius: 9px 9px 20px 20px !important;
+  background:
+    linear-gradient(145deg, #54dce4 0%, #774fd1 22%, #4f259e 58%, #27135f 100%),
+    #3f1d86 !important;
+}
+
+.minimal-box-button .pandora-box.is-compact .box-gem,
+.minimal-shell.has-panel .minimal-box-button .pandora-box.is-compact .box-gem {
+  top: 52px !important;
+  width: 23px !important;
+  height: 23px !important;
+  background: radial-gradient(circle at 34% 28%, #fff7ba 0%, #8fffea 34%, #8b61ff 72%, #5c39d4 100%) !important;
+}
+
+.minimal-box-button .pandora-box.is-compact .box-ray,
+.minimal-shell.has-panel .minimal-box-button .pandora-box.is-compact .box-ray {
+  top: 18px !important;
+  height: 34px !important;
+}
+
+/* Final background lock: blurred full-window art, opaque enough to hide the desktop. */
+html,
+body,
+#root {
+  background: #171824 !important;
+}
+
+#root {
+  position: relative !important;
+  clip-path: inset(0 round var(--app-window-radius)) !important;
+  isolation: isolate !important;
+}
+
+#root::before {
+  content: "" !important;
+  position: fixed !important;
+  inset: -46px !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  display: block !important;
+  background:
+    linear-gradient(145deg, rgba(12, 13, 24, 0.46), rgba(18, 18, 31, 0.58)),
+    url("./assets/app-background.png")
+    center center / cover
+    no-repeat !important;
+  filter: blur(24px) saturate(118%) brightness(0.72) !important;
+  transform: scale(1.08) !important;
+  transform-origin: center !important;
+}
+
+#root::after {
+  content: "" !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  display: block !important;
+  background:
+    radial-gradient(circle at 50% 34%, rgba(92, 75, 142, 0.24), transparent 42%),
+    linear-gradient(145deg, rgba(14, 15, 26, 0.34), rgba(9, 10, 18, 0.5)) !important;
+}
+
+.app-shell,
+.minimal-shell {
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+.app-shell::before,
+.app-shell::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+}
+
+.clear-confirm-backdrop {
+  background: rgba(8, 9, 17, 0.7) !important;
+  background-image: none !important;
+  backdrop-filter: blur(8px) saturate(112%) !important;
+  -webkit-backdrop-filter: blur(8px) saturate(112%) !important;
+}
+
+.app-settings-card {
+  background:
+    linear-gradient(145deg, rgba(53, 55, 72, 0.98), rgba(30, 32, 45, 0.98)),
+    url("./assets/app-background.png")
+    center center / cover
+    no-repeat !important;
+}
+
+/* Final app-window layer fix: full-window shell, clipped corners, and full-window modal backdrops. */
+:root {
+  --app-window-radius: 32px;
+}
+
+html,
+body,
+#root {
+  margin: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  background: transparent !important;
+  overflow: hidden !important;
+}
+
+#root {
+  position: relative !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  border-radius: var(--app-window-radius) !important;
+  overflow: hidden !important;
+  isolation: isolate !important;
+  clip-path: inset(0 round var(--app-window-radius)) !important;
+}
+
+#root::before,
+#root::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+}
+
+main.app-shell,
+main.app-shell.has-files,
+main.app-shell.is-empty {
+  width: 100vw !important;
+  height: 100vh !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  position: relative !important;
+  overflow: hidden !important;
+  border-radius: var(--app-window-radius) !important;
+  clip-path: inset(0 round var(--app-window-radius)) !important;
+  isolation: isolate !important;
+  background:
+    linear-gradient(145deg, rgba(42, 44, 58, 0.88), rgba(22, 23, 34, 0.92)),
+    url("./assets/app-background.png")
+    center center / cover
+    no-repeat !important;
+}
+
+main.app-shell.has-files,
+main.app-shell.is-empty {
+  display: block !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  grid-template-rows: none !important;
+  place-items: initial !important;
+  align-content: normal !important;
+}
+
+.app-content-frame {
+  position: relative !important;
+  z-index: 2 !important;
+}
+
+.app-content-frame.has-files {
+  width: min(520px, calc(100vw - 92px), calc(100vh - 92px)) !important;
+  height: 100% !important;
+  margin: 0 auto !important;
+  position: relative !important;
+  display: grid !important;
+  grid-template-rows: auto auto auto !important;
+  gap: 12px !important;
+  align-content: start !important;
+  padding: 82px 0 12px !important;
+}
+
+.app-content-frame.is-empty {
+  width: min(580px, calc(100vw - 32px), calc(100vh - 116px)) !important;
+  height: 100% !important;
+  margin: 0 auto !important;
+  position: relative !important;
+  display: grid !important;
+  place-items: center !important;
+}
+
+.clear-confirm-backdrop,
+.uninstall-confirm-backdrop {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 200 !important;
+  background: rgba(8, 9, 17, 0.76) !important;
+  background-image: none !important;
+  backdrop-filter: blur(34px) brightness(0.38) saturate(0.72) !important;
+  -webkit-backdrop-filter: blur(34px) brightness(0.38) saturate(0.72) !important;
+  border-radius: var(--app-window-radius) !important;
+  overflow: hidden !important;
+  clip-path: inset(0 round var(--app-window-radius)) !important;
+}
+
+.uninstall-confirm-backdrop {
+  z-index: 10000 !important;
+}
+

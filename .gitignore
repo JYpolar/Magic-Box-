@@ -1,0 +1,35 @@
+node_modules/
+dist/
+dist-electron/
+release/
+
+# local env files
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# private keys / cert material
+*.key
+*.pem
+*_private.pem
+*.p8
+*.p12
+*.pfx
+license_private.*
+private_key.*
+jwt_private.*
+secrets/
+
+# local runtime artifacts
+*.log
+logs/
+tmp/
+backups/
+.cache/
+.pytest_cache/
+__pycache__/
+license-server/examples/python_client/license.json
+license-server/reports/*.dump
+.DS_Store
+Thumbs.db
